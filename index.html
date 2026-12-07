@@ -1,79 +1,89 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Castro 等（2015）关于父母与儿童情绪识别的研究：中文摘要、关键数据与阅读提示。">
-<title>父母与儿童情绪识别｜论文中文摘要</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="持续整理的中文研究与阅读笔记：AI 与技术、商业与事业、思想与哲学、心理与家庭、学习与成长。">
+<meta name="theme-color" content="#173f39">
+<title>研究笔记｜文章目录</title>
 <style>
-:root{--ink:#233746;--muted:#60717d;--teal:#146d65;--paper:#fffefa;--line:#dbe3df;--warm:#f3eee5;--accent:#a35b34}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--warm);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}a{color:var(--teal);text-underline-offset:4px}a:hover{color:#0d4842}a:focus-visible{outline:3px solid #e0ac4b;outline-offset:4px}.page{max-width:1020px;margin:42px auto;background:var(--paper);box-shadow:0 12px 44px #2437460b;border:1px solid #e3e3db;border-radius:4px;overflow:hidden}.masthead{padding:42px 60px 34px;border-top:7px solid var(--teal)}.eyebrow{display:flex;justify-content:space-between;gap:16px;font-size:12px;font-weight:700;letter-spacing:2px;color:var(--teal)}h1{font-size:38px;line-height:1.4;letter-spacing:-.5px;margin:23px 0 12px;font-family:"Noto Serif CJK SC","Songti SC",SimSun,serif}.subtitle{font-size:17px;margin:0;color:var(--muted)}.version{display:inline-block;margin-top:22px;padding:5px 12px;border:1px solid var(--line);border-radius:4px;font-size:12px;color:var(--muted)}nav{display:flex;gap:26px;flex-wrap:wrap;border-block:1px solid var(--line);padding:13px 60px;background:#f9faf6;font-size:14px}nav a{text-decoration:none}.content{padding:8px 60px 38px}section{padding-top:30px;scroll-margin-top:22px}h2{font-size:23px;line-height:1.5;margin:0 0 18px;display:flex;gap:12px;align-items:baseline}h2 span{font-size:12px;color:var(--teal);font-family:ui-monospace,monospace;font-weight:600;letter-spacing:1px}p{margin:12px 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.stat{background:#f0f5ef;padding:20px 22px;border-radius:5px}.stat strong{display:block;font-size:32px;line-height:1.2;color:var(--teal);font-weight:650}.stat span{display:block;font-size:13px;color:var(--muted);margin-top:9px}.lead{margin-top:18px}.table-wrap{width:100%;overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.75}th{text-align:left;background:#eaf0ec;padding:12px 15px;font-weight:650}td{padding:14px 15px;border-bottom:1px solid var(--line);vertical-align:top}th:last-child,td:last-child{width:100px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}td strong{font-weight:650;color:var(--teal)}.footnote{font-size:13px;line-height:1.75;color:var(--muted)}.notice{border-left:4px solid var(--accent);background:#f8f1e8;padding:17px 22px;font-size:15px;margin-top:18px}.notice p{margin:0}.interpretation{display:grid;grid-template-columns:1fr 1fr;gap:20px}.note{border:1px solid var(--line);padding:18px 20px;border-radius:5px;font-size:15px}.note b{display:block;color:var(--teal);margin-bottom:6px}.note p{margin:0}.example{background:#edf4f1;padding:22px 26px;border-radius:5px;margin-top:14px}.example .label{font-size:12px;letter-spacing:1px;color:var(--teal);font-weight:700}.example blockquote{margin:8px 0;font-size:20px;line-height:1.7}.example p{font-size:14px;margin:8px 0 0;color:var(--muted)}.source{border-top:1px solid var(--line);margin-top:34px;padding-top:24px;font-size:13px;line-height:1.8;color:var(--muted);overflow-wrap:anywhere}.citation-title{font-style:italic;margin:8px 0}.source-links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:12px}footer{padding:18px 60px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:15px;background:#fafbf7}
-@media(max-width:650px){body{font-size:16px}.page{margin:0;border:0;box-shadow:none;border-radius:0}.masthead{padding:29px 22px 25px}.eyebrow{font-size:10px;letter-spacing:1px}h1{font-size:30px;margin-top:20px}.subtitle{font-size:15px}nav{padding:12px 22px;gap:17px;font-size:13px}.content{padding:0 22px 28px}h2{font-size:21px}.stats{gap:8px}.stat{padding:15px 10px}.stat strong{font-size:26px}.stat span{font-size:11px}.interpretation{grid-template-columns:1fr;gap:12px}th,td{padding:11px 9px;font-size:14px}th:last-child,td:last-child{width:68px}.notice{padding:14px 16px}.example{padding:18px}.example blockquote{font-size:18px}footer{padding:16px 22px;flex-wrap:wrap}.source{font-size:12px}}
-@media print{@page{size:A4;margin:17mm}body{background:white;font-size:11pt;line-height:1.65}.page{margin:0;max-width:none;border:0;box-shadow:none}.masthead{padding:14px 0 18px;border-top:4px solid var(--teal)}h1{font-size:27pt;margin-top:15px}.subtitle{font-size:11pt}.version{margin-top:12px}nav{display:none}.content{padding:0}section{padding-top:23px}h2{font-size:16pt;margin-bottom:12px}.stat{padding:13px 17px}.stat strong{font-size:23pt}table,.notice,.note{font-size:10pt}.footnote,.source{font-size:9pt}.example blockquote{font-size:13pt}.example p{font-size:10pt}footer{padding:14px 0;margin-top:22px}.stats,.notice,.note,.example,tr{break-inside:avoid}h2{break-after:avoid}a{color:inherit}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+:root{--bg:#f7f7f2;--paper:#fffefb;--ink:#203b35;--body:#354a43;--muted:#687970;--green:#176b58;--soft:#eaf1e9;--line:#dce4db;--amber:#985a34}
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #b27a36;outline-offset:4px}button,input{font:inherit}button{cursor:pointer}.wrap{width:min(1160px,calc(100% - 64px));margin:auto}.topbar{border-bottom:1px solid var(--line);background:var(--paper)}.topbar .wrap{height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px;color:var(--ink);font-weight:750;font-size:20px;letter-spacing:1px}.brand svg{width:34px;height:34px;flex-shrink:0}.top-note{font-size:12px;letter-spacing:.15em;color:var(--muted)}.hero{padding:57px 0 38px;display:flex;align-items:flex-end;justify-content:space-between;gap:40px}.eyebrow{font-size:11px;font-weight:700;color:var(--green);letter-spacing:.17em;margin:0 0 12px}.hero h1{font-family:"Noto Serif CJK SC","Songti SC",SimSun,serif;font-size:45px;line-height:1.4;letter-spacing:1px;color:var(--ink);margin:0 0 12px;font-weight:650}.hero p:last-child{margin:0;color:var(--muted);font-size:16px}.hero-meta{display:flex;gap:26px;flex-shrink:0;text-align:right;font-size:12px;color:var(--muted);padding-bottom:3px}.hero-meta b{display:block;color:var(--green);font-size:27px;line-height:1.3;font-family:Georgia,serif;font-weight:400}.divider{height:1px;background:var(--line)}.layout{display:grid;grid-template-columns:224px minmax(0,1fr);gap:36px;padding:32px 0 70px}.sidebar-label{font-size:11px;color:var(--muted);font-weight:650;letter-spacing:.15em;margin:0 12px 13px}.category-nav{display:flex;flex-direction:column;gap:5px}.category-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;width:100%;border:1px solid transparent;border-radius:8px;padding:11px 13px;color:var(--body);background:transparent;font-size:14px}.category-btn:hover{background:#edf0e9}.category-btn[aria-pressed="true"]{background:var(--ink);color:white;border-color:var(--ink)}.category-btn small{font-variant-numeric:tabular-nums;font-size:12px;opacity:.7;min-width:18px;text-align:right}.sidebar-note{font-size:12px;color:var(--muted);line-height:1.85;margin:24px 12px 0;padding-top:20px;border-top:1px solid var(--line)}.sidebar-note strong{display:block;font-size:12px;color:var(--green);margin-bottom:6px;font-weight:600}.main{min-width:0}.search{display:flex;align-items:center;gap:11px;border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:0 15px}.search svg{width:19px;height:19px;color:var(--muted);flex-shrink:0}.search input{background:transparent;border:0;width:100%;padding:13px 0;outline:none;font-size:14px;color:var(--ink);min-width:0}.search:focus-within{border-color:var(--green);box-shadow:0 0 0 3px #176b5810}.search input:focus-visible{outline:none}.search input::placeholder{color:#849087}.search .clear{border:0;background:transparent;color:var(--muted);font-size:12px;white-space:nowrap;padding:4px 0 4px 8px}.list-heading{display:flex;justify-content:space-between;gap:15px;align-items:baseline;margin:28px 0 5px}.list-heading h2{font-size:21px;color:var(--ink);margin:0;font-weight:650;letter-spacing:.02em}.result-count{font-size:12px;white-space:nowrap;color:var(--muted)}.category-description{margin:0 0 20px;font-size:13px;color:var(--muted)}.articles{display:grid;gap:17px}.article-card{border:1px solid var(--line);border-radius:12px;background:var(--paper);overflow:hidden;transition:transform .15s,border-color .15s,box-shadow .15s}.article-card:hover{border-color:#98b4a5;transform:translateY(-2px);box-shadow:0 8px 24px #244c3907}.card-link{display:grid;grid-template-columns:72px minmax(0,1fr);gap:24px;padding:26px 28px}.card-number{color:#91a79a;font:italic 40px/1.2 Georgia,serif;border-right:1px solid var(--line);margin-top:5px;min-height:68px}.card-top{display:flex;gap:9px;align-items:center;margin-bottom:12px;font-size:11px}.kind{display:inline-block;background:var(--soft);color:var(--green);padding:2px 8px;border-radius:4px;font-weight:600}.card-category{color:var(--muted)}.article-card h3{font-size:23px;color:var(--ink);line-height:1.5;margin:0 0 5px;font-weight:650}.subtitle{color:var(--green);font-size:14px;margin:0 0 12px}.description{font-size:14px;color:var(--muted);line-height:1.85;margin:0;max-width:46em}.card-footer{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:23px;font-size:12px;color:var(--muted)}.card-meta{display:flex;gap:15px;flex-wrap:wrap;align-items:center}.read-more{white-space:nowrap;color:var(--green);font-weight:600;display:flex;align-items:center;gap:8px}.read-more svg{width:16px;height:16px}.tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:11px;color:var(--muted)}.tags span:before{content:'#';color:#93a698;margin-right:3px}.empty{border:1px dashed #c6d3c7;border-radius:12px;text-align:center;padding:55px 24px;background:#ffffff50}.empty .empty-icon{display:block;margin:0 auto 16px;width:40px;height:40px;color:#789a84}.empty h3{font-size:19px;font-weight:600;color:var(--ink);margin:0 0 8px}.empty p{font-size:14px;color:var(--muted);margin:0 auto 22px;max-width:30em}.reset{border:1px solid var(--line);background:var(--paper);color:var(--green);padding:8px 17px;border-radius:6px;font-size:13px}.site-footer{border-top:1px solid var(--line);font-size:12px;color:var(--muted);padding:24px 0 30px}.site-footer .wrap{display:flex;justify-content:space-between;gap:20px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.article-card{transition:none}.article-card:hover{transform:none}}
+@media(max-width:840px){.wrap{width:calc(100% - 40px)}.hero{padding-top:38px;gap:18px}.hero h1{font-size:36px}.layout{grid-template-columns:1fr;gap:23px;padding-top:24px}.sidebar-label{margin-left:0}.category-nav{flex-direction:row;flex-wrap:wrap;gap:7px}.category-btn{width:auto;padding:8px 12px;background:var(--paper);border-color:var(--line);gap:13px;font-size:13px}.sidebar-note{display:none}.hero-meta{gap:15px}.list-heading{margin-top:22px}.card-link{padding:24px;gap:20px}}
+@media(max-width:500px){.wrap{width:calc(100% - 32px)}.topbar .wrap{height:64px}.brand{font-size:18px;gap:9px}.brand svg{width:29px;height:29px}.top-note{font-size:10px;letter-spacing:.08em}.hero{display:block;padding:30px 0 25px}.hero h1{font-size:31px}.hero p:last-child{font-size:14px;max-width:22em}.hero-meta{display:none}.card-link{grid-template-columns:1fr;gap:0;padding:21px}.card-number{display:none}.article-card h3{font-size:21px}.description{font-size:13px}.card-footer{margin-top:18px;align-items:flex-end;gap:10px}.card-meta{font-size:11px;gap:8px}.tags{gap:8px}.list-heading h2{font-size:20px}.search input{font-size:13px}.site-footer .wrap{flex-direction:column;gap:5px}.layout{padding-bottom:42px}}
+@media print{body{background:white;font-size:12pt}.wrap{width:100%}.topbar .wrap{height:auto;padding:12px 0}.hero{padding:20px 0}.hero h1{font-size:25pt}.layout{display:block}.sidebar,.search,.empty,.site-footer,.hero-meta{display:none}.article-card{break-inside:avoid;box-shadow:none}.card-link{padding:18px}.article-card h3{font-size:17pt}}
 </style>
-
-<style>
-.research-collection{max-width:1020px;margin:22px auto 0;padding:18px 24px;background:var(--paper,#fffefa);border:1px solid var(--line,#dbe3df);border-radius:10px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink,#233746);line-height:1.65;font-size:14px}
-.research-collection strong{display:block;font-size:13px;color:var(--teal,#146d65);letter-spacing:.08em;margin-bottom:8px}
-.research-collection .research-links{display:flex;flex-wrap:wrap;gap:8px 24px}
-.research-collection a{color:var(--teal,#146d65);text-underline-offset:4px;text-decoration-thickness:1px}
-.research-collection a[aria-current="page"]{font-weight:700}
-@media(max-width:650px){.research-collection{margin:12px 14px 0;padding:14px 16px;font-size:13px}.research-collection .research-links{flex-direction:column;gap:6px}}
-@media print{.research-collection{display:none}}
-</style>
-
 </head>
 <body>
-<div class="research-collection" role="navigation" aria-label="研究笔记文章目录">
-<strong>研究笔记 · 文章目录</strong><div class="research-links">
-<a href="./index.html" aria-current="page">01 父母与儿童情绪识别 · 中文摘要</a>
-<a href="./gabor-mate.html">02 马泰观点解读 · 图文阅读版</a>
-</div></div>
-<article class="page">
-<header class="masthead">
- <div class="eyebrow"><span>儿童发展 · 研究阅读</span><span>PMC4437215 / 2015</span></div>
- <h1>父母与儿童的<br>情绪识别能力</h1>
- <p class="subtitle">父母的情绪观念、行为与能力，和孩子有什么关系？</p>
- <span class="version">中文摘要 · 非全文译文 · 附独立阅读提示</span>
-</header>
-<nav aria-label="章节导航"><a href="#study">研究概况</a><a href="#findings">主要发现</a><a href="#reading">如何理解</a><a href="#source">原文出处</a></nav>
-<main class="content">
- <section id="study">
-  <h2><span>01</span>研究概况</h2>
-  <div class="stats"><div class="stat"><strong>69 对</strong><span>美国亲子组合</span></div><div class="stat"><strong>8–11 岁</strong><span>儿童年龄范围</span></div><div class="stat"><strong>37%</strong><span>最终模型解释的变异</span></div></div>
-  <p class="lead">研究结合问卷、互动观察与录像回看，考察父母的情绪观念、命名与教学行为，以及识别孩子情绪的能力，如何关联<strong>孩子识别自己父母情绪</strong>的表现。<a href="#ref1" aria-label="查看来源一">[1]</a></p>
- </section>
- <section id="findings">
-  <h2><span>02</span>主要发现</h2>
-  <div class="table-wrap"><table aria-label="最终回归模型中的显著关联"><thead><tr><th scope="col">父母方面的变量</th><th scope="col">与儿童表现的关联</th><th scope="col">β</th></tr></thead><tbody>
-   <tr><td>识别孩子情绪的能力</td><td><strong>正向</strong></td><td>0.35</td></tr>
-   <tr><td>认为父母应指导孩子情绪的信念</td><td>负向</td><td>−0.32</td></tr>
-   <tr><td>认为情绪具有危险性的信念</td><td>正向</td><td>0.26</td></tr>
-  </tbody></table></div>
-  <p class="footnote">来源：[1] 表 2，最终模型；以上均 p &lt; .05。β 为标准化回归系数。</p>
-  <p>情绪命名与儿童表现有简单正相关，但在最终模型中，命名和教学均未显示显著的独立关联。<a href="#ref1">[1]</a></p>
-  <aside class="notice"><p><strong>结论边界：</strong>这是关联研究。不能据此断定“指导有害”或“压抑情绪有益”；样本较小，也未直接检验青春期儿童及识别陌生人情绪的能力。<a href="#ref1">[1]</a></p></aside>
- </section>
- <section id="reading">
-  <h2><span>03</span>如何理解这份结果</h2>
-  <p class="footnote">以下为独立阅读提示与沟通示例，不是论文原话，也不是本研究验证过的干预方案。</p>
-  <div class="interpretation">
-   <div class="note"><b>37% 是统计解释量</b><p>它描述样本中表现差异与模型变量的对应程度，不能理解为“父母决定孩子 37% 的情商”。</p></div>
-   <div class="note"><b>预测关系不等于因果</b><p>更多指导可能跟随孩子的困难而出现。仅看两者同时存在，无法确定谁导致谁。</p></div>
-  </div>
-  <div class="example"><div class="label">沟通示例 · 给孩子纠正的空间</div><blockquote>“我猜你有点失落，也可能猜错了。<br>你愿意说说刚才的感受吗？”</blockquote><p>先描述观察，再试着理解；不要把自己的推测直接当成孩子的真实感受。</p></div>
- </section>
- <section id="source" class="source">
-  <h2><span>04</span>原文出处</h2>
-  <p id="ref1">[1] Castro, V. L., Halberstadt, A. G., Lozada, F. T., &amp; Craig, A. B. (2015).</p>
-  <p class="citation-title">Parents’ Emotion-Related Beliefs, Behaviors, and Skills Predict Children’s Recognition of Emotion.</p>
-  <p>Infant and Child Development, 24(1), 1–22. DOI: 10.1002/icd.1868.</p>
-  <div class="source-links"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4437215/" target="_blank" rel="noopener noreferrer">PMC 英文全文 ↗</a><a href="https://pubmed.ncbi.nlm.nih.gov/26005393/" target="_blank" rel="noopener noreferrer">PubMed 记录 ↗</a><a href="https://doi.org/10.1002/icd.1868" target="_blank" rel="noopener noreferrer">出版方页面 ↗</a></div>
-  <p>原文版权：© 2014 John Wiley &amp; Sons, Ltd. 本页为独立中文摘要与阅读提示，不替代论文全文或正式译本。</p>
- </section>
+<header class="topbar"><div class="wrap"><a class="brand" href="./" aria-label="研究笔记首页"><svg viewBox="0 0 34 34" fill="none" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#203b35"/><path d="M9 10h7c2 0 3 1 3 3v13c0-2-1-3-3-3H9V10Zm16 0h-4c-2 0-3 1-3 3v13c0-2 1-3 3-3h4V10Z" stroke="#ecf0da" stroke-width="1.4" stroke-linejoin="round"/></svg>研究笔记</a><span class="top-note">RESEARCH NOTES</span></div></header>
+<main class="wrap">
+<section class="hero" aria-labelledby="page-title"><div><p class="eyebrow">阅读 · 研究 · 思考</p><h1 id="page-title">持续整理，随时回看。</h1><p>关于 AI、商业、思想与成长的中文阅读笔记。</p></div><div class="hero-meta"><span><b>2</b>篇文章</span><span><b>5</b>个主题</span></div></section>
+<div class="divider"></div>
+<div class="layout">
+<aside><p class="sidebar-label">按主题浏览</p><nav class="category-nav" aria-label="文章分类"><button class="category-btn" type="button" data-category="all" aria-pressed="true"><span>全部文章</span><small>2</small></button>
+<button class="category-btn" type="button" data-category="ai-tech" aria-pressed="false"><span>AI 与技术</span><small>0</small></button>
+<button class="category-btn" type="button" data-category="business" aria-pressed="false"><span>商业与事业</span><small>0</small></button>
+<button class="category-btn" type="button" data-category="philosophy" aria-pressed="false"><span>思想与哲学</span><small>0</small></button>
+<button class="category-btn" type="button" data-category="psychology-family" aria-pressed="false"><span>心理与家庭</span><small>2</small></button>
+<button class="category-btn" type="button" data-category="learning" aria-pressed="false"><span>学习与成长</span><small>0</small></button></nav><div class="sidebar-note"><strong>为下一次需要，留一份笔记。</strong>保留资料出处，区分研究发现与个人解读。内容持续补充。</div></aside>
+<section class="main" id="articles" aria-labelledby="list-title">
+<form class="search" role="search" onsubmit="return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><label class="sr-only" for="search-input">搜索文章标题、简介或标签</label><input id="search-input" type="search" placeholder="搜索标题、简介或标签…" autocomplete="off"><button class="clear" type="button" id="clear-search" hidden>清空</button></form>
+<div class="list-heading"><h2 id="list-title">全部文章</h2><span class="result-count" id="result-count" role="status" aria-live="polite">2 篇</span></div><p class="category-description" id="category-description">按收录日期排列，点击即可阅读。</p>
+<div class="articles" id="article-list"><article class="article-card" data-category="psychology-family" data-search="马泰观点解读 看见行为背后的需要 从孤独、依恋与成瘾出发，理解行为的功能，辨认观点与科学证据的边界。 心理与家庭 主题解读 gabor maté 心理学 亲子关系">
+<a class="card-link" href="./gabor-mate.html" aria-label="阅读：马泰观点解读"><div class="card-number" aria-hidden="true">01</div><div>
+<div class="card-top"><span class="kind">主题解读</span><span class="card-category">心理与家庭</span></div>
+<h3>马泰观点解读</h3><p class="subtitle">看见行为背后的需要</p><p class="description">从孤独、依恋与成瘾出发，理解行为的功能，辨认观点与科学证据的边界。</p>
+<div class="tags"><span>Gabor Maté</span><span>心理学</span><span>亲子关系</span></div><div class="card-footer"><div class="card-meta"><time datetime="2026-12-07">2026.12.07</time><span>约 12 分钟</span></div><span class="read-more">阅读全文<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 10h13M10 4l6 6-6 6"/></svg></span></div>
+</div></a></article>
+<article class="article-card" data-category="psychology-family" data-search="父母与儿童的情绪识别能力 一项亲子研究的发现与边界 69 对亲子组合的研究：父母的情绪观念、行为与能力，和孩子有什么关系？ 心理与家庭 论文摘要 情绪识别 儿童发展 研究解读">
+<a class="card-link" href="./parent-child-emotion-recognition.html" aria-label="阅读：父母与儿童的情绪识别能力"><div class="card-number" aria-hidden="true">02</div><div>
+<div class="card-top"><span class="kind">论文摘要</span><span class="card-category">心理与家庭</span></div>
+<h3>父母与儿童的情绪识别能力</h3><p class="subtitle">一项亲子研究的发现与边界</p><p class="description">69 对亲子组合的研究：父母的情绪观念、行为与能力，和孩子有什么关系？</p>
+<div class="tags"><span>情绪识别</span><span>儿童发展</span><span>研究解读</span></div><div class="card-footer"><div class="card-meta"><time datetime="2026-12-07">2026.12.07</time><span>约 3 分钟</span></div><span class="read-more">阅读全文<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 10h13M10 4l6 6-6 6"/></svg></span></div>
+</div></a></article></div>
+<div class="empty" id="empty-state" hidden><svg class="empty-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 8h19l6 6v26H12z"/><path d="M30 8v8h7M18 24h13M18 30h9"/></svg><h3 id="empty-title">这个主题还在整理中</h3><p id="empty-description">后续文章会放在这里，先去看看其他主题。</p><button class="reset" id="reset-filters" type="button">查看全部文章</button></div>
+<noscript><p>当前显示全部文章；启用 JavaScript 后可使用搜索和分类筛选。</p></noscript>
+</section></div>
 </main>
-<footer><span>单文件静态 HTML · 正文可离线阅读 · 支持浏览器打印</span><span>整理于 2026-12-07</span></footer>
-</article>
+<footer class="site-footer"><div class="wrap"><span>研究笔记 · 中文阅读与主题整理</span><span>最近收录：2026.12.07</span></div></footer>
+<script type="application/json" id="catalog-data">{"categories": [{"id": "ai-tech", "name": "AI 与技术", "description": "AI 前沿、Codex、Agent、产品与技术", "short": "追踪工具与技术的变化"}, {"id": "business", "name": "商业与事业", "description": "创业、SEO、增长、业务合作、CareerRadar", "short": "从商业判断走向行动"}, {"id": "philosophy", "name": "思想与哲学", "description": "道德经、经典阅读、思维方法与决策", "short": "借经典与方法重新看问题"}, {"id": "psychology-family", "name": "心理与家庭", "description": "心理学、脑科学、亲子、关系与家庭教育", "short": "理解自己，也理解身边的人"}, {"id": "learning", "name": "学习与成长", "description": "学习方法、英语、知识整理与个人成长", "short": "把知识变成可以练习的能力"}], "articles": [{"slug": "gabor-mate", "path": "gabor-mate.html", "title": "马泰观点解读", "subtitle": "看见行为背后的需要", "description": "从孤独、依恋与成瘾出发，理解行为的功能，辨认观点与科学证据的边界。", "category": "psychology-family", "type": "主题解读", "tags": ["Gabor Maté", "心理学", "亲子关系"], "date": "2026-12-07", "reading": "约 12 分钟"}, {"slug": "parent-child-emotion-recognition", "path": "parent-child-emotion-recognition.html", "title": "父母与儿童的情绪识别能力", "subtitle": "一项亲子研究的发现与边界", "description": "69 对亲子组合的研究：父母的情绪观念、行为与能力，和孩子有什么关系？", "category": "psychology-family", "type": "论文摘要", "tags": ["情绪识别", "儿童发展", "研究解读"], "date": "2026-12-07", "reading": "约 3 分钟"}]}</script>
+<script>
+(function(){
+  const data=JSON.parse(document.getElementById('catalog-data').textContent);
+  const categories=new Map(data.categories.map(c=>[c.id,c]));
+  const input=document.getElementById('search-input');
+  const buttons=[...document.querySelectorAll('.category-btn')];
+  const cards=[...document.querySelectorAll('.article-card')];
+  const empty=document.getElementById('empty-state');
+  let active='all';
+  const params=new URLSearchParams(location.search);
+  if(categories.has(params.get('category')))active=params.get('category');
+  input.value=params.get('q')||'';
+  const legacy=new Set(['#study','#findings','#reading','#source','#ref1']);
+  if(legacy.has(location.hash)){location.replace('./parent-child-emotion-recognition.html'+location.hash);return;}
+  function render(updateURL){
+    const q=input.value.trim().toLocaleLowerCase();
+    const terms=q.split(/\s+/).filter(Boolean);
+    let shown=0;
+    cards.forEach(card=>{const match=(active==='all'||card.dataset.category===active)&&terms.every(term=>card.dataset.search.includes(term));card.hidden=!match;if(match)shown++;});
+    buttons.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.category===active)));
+    const category=categories.get(active);
+    document.getElementById('list-title').textContent=category?category.name:'全部文章';
+    document.getElementById('category-description').textContent=category?category.description:'按收录日期排列，点击即可阅读。';
+    document.getElementById('result-count').textContent=q?shown+' 篇匹配':shown+' 篇';
+    document.getElementById('clear-search').hidden=!input.value;
+    empty.hidden=shown>0;
+    document.getElementById('empty-title').textContent=q?'没有找到匹配的文章':'这个主题还在整理中';
+    document.getElementById('empty-description').textContent=q?'可以换个关键词，或查看全部文章。':'后续文章会放在这里，先去看看其他主题。';
+    if(updateURL){const url=new URL(location.href);url.searchParams.delete('q');url.searchParams.delete('category');if(active!=='all')url.searchParams.set('category',active);if(input.value.trim())url.searchParams.set('q',input.value.trim());try{history.replaceState(null,'',url);}catch(e){}}
+  }
+  buttons.forEach(btn=>btn.addEventListener('click',()=>{active=btn.dataset.category;render(true);}));
+  input.addEventListener('input',()=>render(true));
+  document.getElementById('clear-search').addEventListener('click',()=>{input.value='';render(true);input.focus();});
+  document.getElementById('reset-filters').addEventListener('click',()=>{active='all';input.value='';render(true);});
+  render(false);
+})();
+</script>
 </body>
 </html>
-

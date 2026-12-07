@@ -1,21 +1,35 @@
-# 中文研究笔记
+# 研究笔记
 
-以单文件静态 HTML 发布的中文论文摘要与主题解读，支持离线阅读、浏览器打印。
+**公开首页：** https://zhangnenghui339.github.io/research-notes/
 
-**文章目录：** https://zhangnenghui339.github.io/research-notes/
+首页集中展示全部文章，支持主题筛选、标题/简介/标签搜索。每篇文章有独立链接，并能返回首页。
 
-| 文章 | 在线阅读 | 说明 |
-| --- | --- | --- |
-| 父母与儿童情绪识别 | [阅读](https://zhangnenghui339.github.io/research-notes/) | Castro 等（2015），PMC4437215 中文摘要，非全文译文 |
-| 马泰观点解读：看见行为背后的需要 | [阅读](https://zhangnenghui339.github.io/research-notes/gabor-mate.html) | 图文阅读版，含来源、科学辨析、字号与夜间阅读切换 |
+## 五个大类
 
-各页保留原文来源与必要的版权说明。观点解读和应用示例不替代原始研究或专业评估。
+| 分类 | 内容范围 |
+| --- | --- |
+| AI 与技术 | AI 前沿、Codex、Agent、产品与技术 |
+| 商业与事业 | 创业、SEO、增长、业务合作、CareerRadar |
+| 思想与哲学 | 道德经、经典阅读、思维方法与决策 |
+| 心理与家庭 | 心理学、脑科学、亲子、关系与家庭教育 |
+| 学习与成长 | 学习方法、英语、知识整理与个人成长 |
 
-## 更新方式
+这是公开阅读站。邮箱的处理状态、账单、凭证、账户资料不作为公开文章栏目；不会自动同步邮件或私人知识库。
 
-- `index.html`：首篇论文摘要，并提供文章目录；原有公开阅读地址保持可用。
-- `gabor-mate.html`：马泰观点图文解读。发布版去除了应用示例中的儿童昵称。
-- `.nojekyll`：直接发布静态文件。
-- GitHub Pages 来源：`main` 分支、仓库根目录。提交后自动发布。
+## 已发布
 
-后续新增文章时，同时更新各页顶部目录和本 README。
+- [马泰观点解读](https://zhangnenghui339.github.io/research-notes/gabor-mate.html)
+- [父母与儿童的情绪识别能力](https://zhangnenghui339.github.io/research-notes/parent-child-emotion-recognition.html)
+
+原情绪识别论文摘要已从首页移至独立页面；首页现为目录。原首页的章节锚点会跳转到对应文章。
+
+## 添加文章
+
+1. 将获准公开的 HTML 放到根目录，使用稳定的英文文件名。
+2. 在 `catalog.json` 的 `articles` 中增加标题、路径、类别、简介、日期和标签。
+3. 运行 `python3 scripts/build_index.py`。它生成首页，并更新各文章的返回首页与目录链接。
+4. 提交源文件与生成文件至 `main`，验证 GitHub Pages 发布成功。
+
+首页模板位于 `templates/index.template.html`，内容索引位于 `catalog.json`。无第三方依赖，文章及目录均可离线阅读，搜索和筛选使用原生 JavaScript。
+
+GitHub Pages 来源：`main` 分支、仓库根目录；保留 `.nojekyll`。
