@@ -1,5 +1,13 @@
 # 研究笔记
 
+## 仓库定位
+
+**中文研究文章公开阅读站：用 HTML 发布整理后的研究笔记，提供分类、搜索和文章目录；当前已有马泰观点与亲子情绪识别两篇文章。**
+
+- **可见性：Public（公开）。** 这是面向阅读和分享的发布站。
+- 核心入口：[在线阅读首页](https://zhangnenghui339.github.io/research-notes/)、[文章目录数据](catalog.json)、[首页模板](templates/index.template.html)。
+- 只发布已经确认可公开的整理稿；私人上下文和原始记录不自动同步到本仓库。
+
 **公开首页：** https://zhangnenghui339.github.io/research-notes/
 
 首页集中展示全部文章，支持主题筛选、标题/简介/标签搜索。每篇文章有独立链接，并能返回首页。
