@@ -1,13 +1,86 @@
 {
   "categories": [
-    {"id":"ai-tech","name":"AI 与技术","description":"AI 前沿、Codex、Agent、产品与技术","short":"追踪工具与技术的变化"},
-    {"id":"business","name":"商业与事业","description":"创业、SEO、增长、业务合作、CareerRadar","short":"从商业判断走向行动"},
-    {"id":"philosophy","name":"思想与哲学","description":"道德经、经典阅读、思维方法与决策","short":"借经典与方法重新看问题"},
-    {"id":"psychology-family","name":"心理与家庭","description":"心理学、脑科学、亲子、关系与家庭教育","short":"理解自己，也理解身边的人"},
-    {"id":"learning","name":"学习与成长","description":"学习方法、英语、知识整理与个人成长","short":"把知识变成可以练习的能力"}
+    {
+      "id": "ai-tech",
+      "name": "AI 与技术",
+      "description": "AI 前沿、Codex、Agent、产品与技术",
+      "short": "追踪工具与技术的变化"
+    },
+    {
+      "id": "business",
+      "name": "商业与事业",
+      "description": "创业、SEO、增长、业务合作、CareerRadar",
+      "short": "从商业判断走向行动"
+    },
+    {
+      "id": "philosophy",
+      "name": "思想与哲学",
+      "description": "道德经、经典阅读、思维方法与决策",
+      "short": "借经典与方法重新看问题"
+    },
+    {
+      "id": "psychology-family",
+      "name": "心理与家庭",
+      "description": "心理学、脑科学、亲子、关系与家庭教育",
+      "short": "理解自己，也理解身边的人"
+    },
+    {
+      "id": "learning",
+      "name": "学习与成长",
+      "description": "学习方法、英语、知识整理与个人成长",
+      "short": "把知识变成可以练习的能力"
+    }
   ],
   "articles": [
-    {"slug":"gabor-mate","path":"gabor-mate.html","title":"马泰观点解读","subtitle":"看见行为背后的需要","description":"从孤独、依恋与成瘾出发，理解行为的功能，辨认观点与科学证据的边界。","category":"psychology-family","type":"主题解读","tags":["Gabor Maté","心理学","亲子关系"],"date":"2026-12-07","reading":"约 12 分钟"},
-    {"slug":"parent-child-emotion-recognition","path":"parent-child-emotion-recognition.html","title":"父母与儿童的情绪识别能力","subtitle":"一项亲子研究的发现与边界","description":"69 对亲子组合的研究：父母的情绪观念、行为与能力，和孩子有什么关系？","category":"psychology-family","type":"论文摘要","tags":["情绪识别","儿童发展","研究解读"],"date":"2026-12-07","reading":"约 3 分钟"}
+    {
+      "slug": "gabor-mate",
+      "path": "gabor-mate.html",
+      "title": "马泰观点解读",
+      "subtitle": "看见行为背后的需要",
+      "description": "从孤独、依恋与成瘾出发，理解行为的功能，辨认观点与科学证据的边界。",
+      "category": "psychology-family",
+      "type": "主题解读",
+      "tags": [
+        "Gabor Maté",
+        "心理学",
+        "亲子关系"
+      ],
+      "date": "2026-12-07",
+      "reading": "约 12 分钟"
+    },
+    {
+      "slug": "parent-child-emotion-recognition",
+      "path": "parent-child-emotion-recognition.html",
+      "title": "父母与儿童的情绪识别能力",
+      "subtitle": "一项亲子研究的发现与边界",
+      "description": "69 对亲子组合的研究：父母的情绪观念、行为与能力，和孩子有什么关系？",
+      "category": "psychology-family",
+      "type": "论文摘要",
+      "tags": [
+        "情绪识别",
+        "儿童发展",
+        "研究解读"
+      ],
+      "date": "2026-12-07",
+      "reading": "约 3 分钟"
+    },
+    {
+      "slug": "seo-vs-geo",
+      "path": "seo-vs-geo.html",
+      "title": "SEO 与 GEO：机制、证据与操作顺序",
+      "subtitle": "排位与入选是两种不同的目标函数",
+      "description": "拆开 AI 搜索的六层流水线，按证据强度清点 GEO 的做法：哪些有实验支持、哪些已被基准论文否证，以及一套可以自测的操作顺序。",
+      "category": "business",
+      "type": "机制拆解",
+      "tags": [
+        "GEO",
+        "SEO",
+        "AI 搜索",
+        "RAG",
+        "证据分级"
+      ],
+      "date": "2026-12-09",
+      "reading": "约 50 分钟"
+    }
   ]
 }

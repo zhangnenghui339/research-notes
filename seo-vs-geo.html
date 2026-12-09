@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="SEO 与 GEO（生成式引擎优化）的机制差异：拆开 AI 搜索的六层流水线，按证据强度清点哪些做法有效、哪些被实验否证，并给出可测量的操作顺序。">
+<title>SEO 与 GEO：机制、证据与操作顺序</title>
+<style>
+:root{
+ --ink:#233746;--muted:#60717d;--faint:#8a98a2;--teal:#146d65;--teal-d:#0d4842;
+ --paper:#fffefa;--warm:#f3eee5;--line:#dbe3df;--accent:#a35b34;--gold:#9a7520;
+ --tint:#f0f5ef;--tint2:#eaf0ec;--band:#f9faf6;
+ --measure:50rem;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--warm);color:var(--ink);
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+ font-size:17.5px;line-height:1.92;-webkit-font-smoothing:antialiased;text-spacing-trim:space-all}
+a{color:var(--teal);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:var(--teal-d)}
+a:focus-visible{outline:3px solid #e0ac4b;outline-offset:3px;border-radius:2px}
+img,svg{max-width:100%}
+
+.page{max-width:1180px;margin:42px auto;background:var(--paper);
+ box-shadow:0 12px 44px #2437460b;border:1px solid #e3e3db;border-radius:4px;overflow:hidden}
+
+/* ---------- masthead ---------- */
+.masthead{padding:46px 64px 36px;border-top:7px solid var(--teal)}
+.eyebrow{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+ font-size:12px;font-weight:700;letter-spacing:2px;color:var(--teal)}
+h1{font-size:42px;line-height:1.34;letter-spacing:-.5px;margin:24px 0 14px;
+ font-family:"Noto Serif CJK SC","Source Han Serif SC","Songti SC",SimSun,serif;font-weight:700}
+.subtitle{font-size:18.5px;margin:0;color:var(--muted);max-width:44rem;line-height:1.78}
+.version{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.version span{padding:5px 12px;border:1px solid var(--line);border-radius:4px;font-size:12.5px;color:var(--muted)}
+
+/* ---------- layout ---------- */
+.shell{display:grid;grid-template-columns:232px minmax(0,1fr);gap:0;border-top:1px solid var(--line)}
+.toc{border-right:1px solid var(--line);background:var(--band);padding:26px 0 40px;align-self:start;position:sticky;top:0;max-height:100vh;overflow-y:auto}
+.toc b{display:block;padding:0 20px 10px;font-size:11.5px;letter-spacing:.14em;color:var(--teal);text-transform:uppercase}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:toc}
+.toc li{counter-increment:toc}
+.toc a{display:block;padding:7px 20px 7px 44px;font-size:13.5px;line-height:1.52;
+ text-decoration:none;color:var(--muted);position:relative;border-left:2px solid transparent}
+.toc a::before{content:counter(toc,decimal-leading-zero);position:absolute;left:20px;
+ font-family:ui-monospace,SFMono-Regular,monospace;font-size:11px;color:var(--faint)}
+.toc a:hover{background:#eff2ea;color:var(--ink)}
+.content{padding:4px 64px 44px;max-width:calc(var(--measure) + 10rem)}
+
+/* ---------- sections ---------- */
+section{padding-top:46px;scroll-margin-top:16px}
+h2{font-size:27px;line-height:1.46;margin:0 0 6px;letter-spacing:-.3px;
+ font-family:"Noto Serif CJK SC","Songti SC",SimSun,serif;font-weight:700;
+ padding-top:18px;border-top:2px solid var(--ink)}
+.h2num{display:block;font-size:11.5px;letter-spacing:.16em;color:var(--teal);
+ font-family:ui-monospace,SFMono-Regular,monospace;font-weight:600;margin-bottom:12px}
+h3{font-size:19.5px;line-height:1.6;margin:38px 0 4px;font-weight:680;color:var(--ink)}
+h4{font-size:16.5px;line-height:1.6;margin:26px 0 2px;font-weight:680;color:var(--teal-d)}
+p{margin:14px 0;max-width:var(--measure)}
+.dek{color:var(--muted);font-size:16px;margin:10px 0 4px;max-width:var(--measure);line-height:1.8}
+strong{font-weight:680}
+em{font-style:normal;background:linear-gradient(transparent 62%,#f1e4c8 62%);font-weight:600}
+code{font-family:ui-monospace,SFMono-Regular,"Cascadia Mono",monospace;font-size:.88em;
+ background:#eef2ec;padding:2px 6px;border-radius:3px;color:#0f5750;overflow-wrap:anywhere}
+ul,ol{max-width:var(--measure);padding-left:1.35em;margin:14px 0}
+li{margin:9px 0}
+li::marker{color:var(--teal)}
+hr{border:0;border-top:1px solid var(--line);margin:34px 0;max-width:var(--measure)}
+
+/* ---------- evidence badges ---------- */
+.ev{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;
+ padding:2px 7px;border-radius:3px;vertical-align:.12em;white-space:nowrap;
+ font-family:ui-monospace,SFMono-Regular,monospace;margin-right:7px}
+.ev-a{background:#1b6c4f;color:#fff}
+.ev-b{background:#d8e6dd;color:#15553f;border:1px solid #a9c8b6}
+.ev-c{background:#f6ecd8;color:#7d5c15;border:1px solid #ddc48a}
+.ev-x{background:#f3dcd4;color:#8a3a1c;border:1px solid #dcb3a3}
+.legend{display:grid;gap:10px;margin:20px 0 6px;max-width:var(--measure)}
+.legend div{font-size:14.5px;line-height:1.7;color:var(--muted)}
+.legend b{color:var(--ink)}
+
+/* ---------- callouts ---------- */
+.key,.notice,.wrong,.quoted{max-width:var(--measure);margin:22px 0;padding:19px 24px;font-size:16px;line-height:1.8}
+.key{background:var(--tint);border-left:4px solid var(--teal);border-radius:0 5px 5px 0}
+.notice{background:#f8f1e8;border-left:4px solid var(--accent);border-radius:0 5px 5px 0}
+.wrong{background:#fbf1ee;border-left:4px solid #b4553a;border-radius:0 5px 5px 0}
+.quoted{background:#f7f8f4;border:1px solid var(--line);border-radius:5px}
+.key p,.notice p,.wrong p,.quoted p{margin:9px 0;max-width:none}
+.key p:first-child,.notice p:first-child,.wrong p:first-child,.quoted p:first-child{margin-top:0}
+.key p:last-child,.notice p:last-child,.wrong p:last-child,.quoted p:last-child{margin-bottom:0}
+.label{display:block;font-size:11.5px;letter-spacing:.14em;font-weight:700;margin-bottom:8px;text-transform:uppercase}
+.key .label{color:var(--teal)}.notice .label{color:var(--accent)}.wrong .label{color:#a0472e}.quoted .label{color:var(--muted)}
+blockquote{margin:0;font-size:16.5px;line-height:1.82}
+blockquote cite{display:block;font-size:13.5px;color:var(--muted);font-style:normal;margin-top:9px}
+
+/* ---------- tables ---------- */
+.table-wrap{width:100%;overflow-x:auto;margin:22px 0;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:14.8px;line-height:1.72;min-width:36rem}
+caption{caption-side:top;text-align:left;font-size:13.5px;color:var(--muted);padding-bottom:9px}
+th{text-align:left;background:var(--tint2);padding:12px 15px;font-weight:680;
+ border-bottom:1px solid #c7d6cc;vertical-align:bottom}
+td{padding:13px 15px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:hover{background:#fbfcf9}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td strong{color:var(--teal-d)}
+.tfoot{font-size:13px;line-height:1.75;color:var(--muted);max-width:var(--measure);margin-top:-8px}
+
+/* ---------- pipeline ---------- */
+.pipe{max-width:var(--measure);margin:24px 0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.pipe-row{display:grid;grid-template-columns:52px 1fr 134px;gap:0;border-bottom:1px solid var(--line);background:#fcfdfa}
+.pipe-row:last-child{border-bottom:0}
+.pipe-row:nth-child(odd){background:#f7faf6}
+.pipe-n{display:flex;align-items:center;justify-content:center;font-family:ui-monospace,monospace;
+ font-size:13px;font-weight:700;color:#fff;background:var(--teal)}
+.pipe-b{padding:14px 18px}
+.pipe-b b{display:block;font-size:15.5px;margin-bottom:3px}
+.pipe-b span{font-size:14px;color:var(--muted);line-height:1.7}
+.pipe-l{display:flex;align-items:center;padding:14px 16px;font-size:12.5px;
+ color:var(--muted);border-left:1px solid var(--line);line-height:1.5}
+
+/* ---------- checklist ---------- */
+.check{max-width:var(--measure);margin:20px 0;counter-reset:ck}
+.check>div{display:grid;grid-template-columns:30px 1fr;gap:14px;padding:15px 0;border-bottom:1px solid var(--line)}
+.check>div:last-child{border-bottom:0}
+.check .mk{width:26px;height:26px;border-radius:50%;background:var(--tint);color:var(--teal-d);
+ display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;
+ font-family:ui-monospace,monospace;margin-top:3px}
+.check b{display:block;font-size:16px;margin-bottom:3px}
+.check p{margin:4px 0 0;font-size:15.2px;color:var(--muted);line-height:1.76;max-width:none}
+
+/* ---------- glossary / refs ---------- */
+dl{max-width:var(--measure);margin:20px 0}
+dt{font-weight:680;margin-top:20px;font-size:16px}
+dt span{font-weight:400;color:var(--faint);font-size:14px;margin-left:8px}
+dd{margin:5px 0 0;color:var(--muted);font-size:15.3px;line-height:1.78}
+.refs{max-width:var(--measure);font-size:14.3px;line-height:1.8;overflow-wrap:anywhere}
+.refs h4{margin-top:30px}
+.refs ol{padding-left:1.6em}
+.refs li{margin:12px 0;color:var(--muted)}
+.refs b{color:var(--ink)}
+footer{padding:22px 64px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);
+ display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--band)}
+
+/* ---------- responsive ---------- */
+@media(max-width:1000px){
+ .shell{grid-template-columns:1fr}
+ .toc{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line);
+  padding:20px 0 22px;columns:2;column-gap:0}
+ .toc b{columns:1;column-span:all}
+ .content{padding:4px 44px 40px;max-width:none}
+ .masthead{padding:40px 44px 32px}
+ footer{padding:20px 44px}
+}
+@media(max-width:650px){
+ body{font-size:16.5px;line-height:1.88}
+ :root{--measure:100%}
+ .page{margin:0;border:0;box-shadow:none;border-radius:0}
+ .masthead{padding:28px 20px 24px}
+ .eyebrow{font-size:10.5px;letter-spacing:1px}
+ h1{font-size:29px;margin-top:20px;line-height:1.38}
+ .subtitle{font-size:16px}
+ .version{margin-top:18px}.version span{font-size:11.5px;padding:4px 9px}
+ .toc{columns:1;padding:16px 0}
+ .toc a{padding:6px 16px 6px 40px;font-size:13px}.toc a::before{left:16px}
+ .content{padding:0 20px 30px}
+ section{padding-top:36px}
+ h2{font-size:22.5px;padding-top:15px}
+ h3{font-size:18px;margin-top:30px}
+ h4{font-size:16px}
+ .key,.notice,.wrong,.quoted{padding:16px 17px;font-size:15.3px}
+ table{font-size:14px;min-width:30rem}th,td{padding:10px 11px}
+ .pipe-row{grid-template-columns:40px 1fr}
+ .pipe-l{grid-column:1/-1;border-left:0;border-top:1px dashed var(--line);padding:9px 16px 12px 58px;font-size:12px}
+ .pipe-b{padding:12px 16px}
+ .check>div{grid-template-columns:24px 1fr;gap:11px}
+ .check .mk{width:22px;height:22px;font-size:11px}
+ footer{padding:18px 20px}
+}
+@media print{
+ @page{size:A4;margin:16mm}
+ body{background:#fff;font-size:10.4pt;line-height:1.66}
+ .page{margin:0;max-width:none;border:0;box-shadow:none}
+ .masthead{padding:0 0 16px;border-top:4px solid var(--teal)}
+ h1{font-size:25pt;margin-top:12px}.subtitle{font-size:11pt}
+ .shell{display:block;border:0}.toc{display:none}
+ .content{padding:0;max-width:none}
+ section{padding-top:20px}
+ h2{font-size:15pt;break-after:avoid}h3{font-size:12.4pt;break-after:avoid}h4{font-size:11pt;break-after:avoid}
+ table,.key,.notice,.wrong,.quoted,.pipe-row,.check>div,tr,dt,dd{break-inside:avoid}
+ .refs,.tfoot,.legend div{font-size:9pt}
+ footer{padding:12px 0;margin-top:18px}
+ a{color:inherit;text-decoration:none}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* 对齐脚本注入的目录导航宽度与本文版心 */
+body>.research-collection{max-width:1180px;margin:42px auto -22px;border-radius:4px}
+@media(max-width:650px){body>.research-collection{margin:0;border-radius:0;border-left:0;border-right:0}}
+</style>
+<style>.research-collection{padding:16px 24px;margin:16px auto;max-width:1100px;border:1px solid #dce4db;border-radius:8px;background:var(--paper,#fffefb);color:var(--ink,#203b35);font:14px/1.7 system-ui,sans-serif}.research-collection strong{display:block;margin-bottom:6px}.research-links{display:flex;gap:8px 20px;flex-wrap:wrap}.research-links a{color:var(--teal,#176b58)}@media print{.research-collection{display:none}}</style></head>
+<body><div class="research-collection" role="navigation" aria-label="研究笔记文章目录"><strong>研究笔记 · 文章目录</strong><div class="research-links"><a href="./">← 返回首页</a><a href="./?category=business">商业与事业</a><a href="./seo-vs-geo.html" aria-current="page">SEO 与 GEO：机制、证据与操作顺序</a></div></div>
+<article class="page">
+<header class="masthead">
+ <div class="eyebrow"><span>商业与事业 · 机制拆解</span><span>2026-12-09 · 约 2 万字</span></div>
+ <h1>SEO 与 GEO：<br>机制、证据与操作顺序</h1>
+ <p class="subtitle">搜索引擎优化排的是位置，生成式引擎优化争的是被不被引用。这两件事共用一段管道，但在管道的不同位置分叉。本文拆开 AI 搜索的六层流水线，按证据强度清点哪些做法真的有效、哪些已被实验否证，并给出一个可以测量的推进顺序。</p>
+ <div class="version"><span>机制拆解 + 证据分级</span><span>含三篇基准论文的原文核对</span><span>所有结论标注证据等级</span><span>单文件 · 可离线 · 可打印</span></div>
+</header>
+
+<div class="shell">
+<nav class="toc" aria-label="目录">
+ <b>目录</b>
+ <ol>
+  <li><a href="#s1">先说清楚：为什么这篇要分级</a></li>
+  <li><a href="#s2">两种目标函数：排位 vs 入选</a></li>
+  <li><a href="#s3">LLM 到底怎么做的：六层流水线</a></li>
+  <li><a href="#s4">各家实现的差异</a></li>
+  <li><a href="#s5">SEO 看重的权重：清点一遍</a></li>
+  <li><a href="#s6">GEO 看重的是什么：按证据排</a></li>
+  <li><a href="#s7">三篇基准论文的对读</a></li>
+  <li><a href="#s8">怎么才能做好 GEO：五层操作</a></li>
+  <li><a href="#s9">测量：怎么知道有没有用</a></li>
+  <li><a href="#s10">流量数字该怎么读</a></li>
+  <li><a href="#s11">中文环境的特殊性</a></li>
+  <li><a href="#s12">三年期的判断与风险</a></li>
+  <li><a href="#s13">核查清单与术语表</a></li>
+  <li><a href="#s14">参考文献（分级）</a></li>
+ </ol>
+</nav>
+
+<main class="content">
+
+<section id="s1">
+ <span class="h2num">PART 01</span>
+ <h2>先说清楚：为什么这篇要分级</h2>
+ <p class="dek">GEO 这个领域的信息密度极高，证据密度接近于零。分级不是谨慎，是必要的工具。</p>
+
+ <p>如果你搜索过「GEO 怎么做」，大概见过这样的句子：「AI 更看重实体权威度（5/5），而传统 SEO 更看重外链（5/5）」。这类权重表在各家服务商的博客里反复出现，数字还彼此一致。</p>
+
+ <p>问题是：<em>没有任何生成式引擎公布过排序因子</em>。那些 5/5 和 3/5 是从业者的估计，被互相转引之后看起来像是查到的数据。更麻烦的是，这个领域里<strong>最流行的几条做法，恰好是被同行评议实验否证过的那几条</strong>——后面第 7 节会把实验数字摊开。</p>
+
+ <p>所以本文对每一条结论都标注证据等级。这不是学术洁癖，而是因为 GEO 的决策成本很高：你为「加结构化数据」投入的工程时间，和为「提高检索排名」投入的工程时间，来自同一个预算，而两者的实验结果不在同一个量级上。分不清等级，预算就会流向最容易写进汇报的那一侧，而不是最有效的那一侧。</p>
+
+ <div class="legend">
+  <div><span class="ev ev-a">A 级</span><b>有同行评议实验或平台一方的明确声明支持。</b>可以当作设计前提。</div>
+  <div><span class="ev ev-b">B 级</span><b>有多个独立第三方的一致观测，机制上也说得通，但没有对照实验。</b>可以当作工作假设，值得做，但要自己验。</div>
+  <div><span class="ev ev-c">C 级</span><b>只有服务商博客、单一来源或机制推断。</b>成本低就顺手做，不要为它排期。</div>
+  <div><span class="ev ev-x">已否证</span><b>有实验或一方声明指向「无效」甚至「有害」。</b>不要做，也不要写进方案。</div>
+ </div>
+
+ <div class="notice">
+  <span class="label">本文的立场</span>
+  <p>我不卖 GEO 服务。这篇的写法是：先把管道拆开，让你能自己判断一条做法作用在哪一层；再按证据强度排序；最后给测量方法，让你不必相信我。</p>
+ </div>
+</section>
+
+<section id="s2">
+ <span class="h2num">PART 02</span>
+ <h2>两种目标函数：排位 vs 入选</h2>
+ <p class="dek">SEO 和 GEO 的第一个差别不在技术栈，在被优化的那个数学量。</p>
+
+ <h3>SEO 优化的是一个序数</h3>
+ <p>传统搜索给你的产出是一个<strong>有序列表</strong>。你的页面在这个列表里有一个位置，位置决定点击率，点击率决定流量。这个结构有三个很好的性质：</p>
+ <ul>
+  <li><strong>连续可测。</strong>从第 8 名到第 5 名是一次确定的进步，可以在 Search Console 里看到，可以归因，可以写进周报。</li>
+  <li><strong>单位明确。</strong>优化的对象是「一个 URL 在一个查询下的排名」，这个二元组是稳定的。</li>
+  <li><strong>反馈闭环。</strong>排名变了，点击就变了，收入也跟着变，中间没有不可观测的环节。</li>
+ </ul>
+ <p>正是这三个性质养出了整个 SEO 行业：有指标、有工具、有可复现的因果链。</p>
+
+ <h3>GEO 优化的是一次入选</h3>
+ <p>生成式引擎给你的产出是<strong>一段合成文本，外加若干引用</strong>。你的内容要么被用进这段文本，要么没有。这里每一个好性质都坏掉了：</p>
+ <ul>
+  <li><strong>离散且稀疏。</strong>一次回答通常只引用 3 到 8 个来源。你不是从第 8 名爬到第 5 名，而是从「没进」变成「进了」——中间没有渐变。</li>
+  <li><strong>单位变小了。</strong>被引用的常常不是一个页面，而是页面里的<em>一个段落</em>。两个性质由此改变：同一个页面在不同子问题下可能被引用不同的段落；而一个结构糟糕的页面，即使整体很权威，也可能没有任何一段适合被单独取走。</li>
+  <li><strong>反馈链断了。</strong>被引用不一定带来点击。一次成功的 GEO 结果可能表现为：你的观点进入了答案，用户满意地关掉了页面，你的服务器日志上什么也没有。</li>
+  <li><strong>输出不稳定。</strong>同一个问题问两次，引用的来源可能不同。这意味着任何单次观察都不构成证据，<em>测量必须是抽样统计</em>，这是后面第 9 节的重点。</li>
+ </ul>
+
+ <div class="key">
+  <span class="label">第一个关键区别</span>
+  <p>SEO 的产出是<strong>一个位置</strong>，GEO 的产出是<strong>一次入选加一段复述</strong>。位置可以靠「比别人好一点」得到，入选不行——入选要求你在那一刻是「对这个子问题最合用的那一段」。「好一点」在 GEO 里经常等于零。</p>
+ </div>
+
+ <h3>第二个区别：竞争结构不同</h3>
+ <p>SEO 的竞争是排他的：第一名只有一个。GEO 的竞争表面上没那么排他——一次回答能装好几个来源，看起来名额更多。但实际的结构更麻烦：</p>
+ <p><strong>GEO 是一个拥塞型的零和问题。</strong>这不是修辞，是基准实验里被量化出来的性质。C-SEO Bench 把「采纳率」作为变量：当只有一个文档做优化时，它确实能挪动一点位置；当同一赛道里所有文档都做同样的优化时，总收益下降。论文的原话是，随着采纳者数量增加，整体收益递减，呈现出一种「拥塞的、零和的」性质 <a href="#r2">[2]</a>。</p>
+ <p>这条性质的实践含义很具体，也很反直觉：<em>一条「有效的 GEO 技巧」一旦被广泛传播，它的有效性就被传播本身消耗掉了</em>。你从公开文章里学到的技巧，正是因为它公开，所以收益最低。而那些不会被稀释的东西——你真的比别人更懂某个领域、你真的有别人没有的数据——恰好是不能被技巧化的。</p>
+
+ <h3>第三个区别：中介变量变多了</h3>
+ <p>SEO 里，你的页面和用户之间只有一个中介：排序算法。GEO 里至少有四个：查询改写器、检索器、重排器、生成模型。每一层都会丢东西。</p>
+ <p>这解释了一个常见的困惑：<strong>为什么我在 Google 排第一，但 ChatGPT 从来不引用我？</strong>可能的断点有很多——你的页面排名来自 Google 而 ChatGPT 的候选集主要来自 Bing；你的内容需要 JavaScript 渲染而取用你页面的那个爬虫不执行脚本；你的页面确实权威但没有一个段落能独立回答那个子问题；或者你的 robots.txt 和 WAF 正在拦住那些爬虫。</p>
+ <p>这四种断点对应四种完全不同的修法。<em>GEO 的第一个动作不是优化，是定位断在哪一层</em>——这也是下一节要拆管道的原因。</p>
+
+ <div class="table-wrap">
+ <table>
+  <caption>表 1 · 两种优化的结构性差异（本文归纳）</caption>
+  <thead><tr><th>维度</th><th>SEO</th><th>GEO</th></tr></thead>
+  <tbody>
+   <tr><td>产出形式</td><td>有序列表中的一个位置</td><td>合成答案中的一次引用或提名</td></tr>
+   <tr><td>优化单位</td><td>URL × 查询</td><td>段落 × 子问题</td></tr>
+   <tr><td>输出性质</td><td>连续、稳定、可复现</td><td>离散、随机、需抽样</td></tr>
+   <tr><td>查询数量</td><td>一次查询</td><td>一次提问扇出成多次子查询</td></tr>
+   <tr><td>成功判据</td><td>排名提升、点击增加</td><td>引用份额、提及份额</td></tr>
+   <tr><td>竞争结构</td><td>排他（第一名唯一）</td><td>多席位，但随采纳率拥塞 <a href="#r2">[2]</a></td></tr>
+   <tr><td>反馈闭环</td><td>完整（排名→点击→收入）</td><td>断裂（引用可能不带来点击）</td></tr>
+   <tr><td>公开因子</td><td>部分公开 + 大量公开指南</td><td>无一家公布排序因子</td></tr>
+   <tr><td>技巧的半衰期</td><td>较长（算法更新为周期）</td><td>很短（被传播即被稀释）</td></tr>
+  </tbody>
+ </table>
+ </div>
+</section>
+
+<section id="s3">
+ <span class="h2num">PART 03</span>
+ <h2>LLM 到底怎么做的：六层流水线</h2>
+ <p class="dek">「LLM 怎么决定引用谁」这个问题之所以难回答，是因为它不是一个决定，是六个决定串起来的。</p>
+
+ <p>先纠正一个最常见的误解。很多人想象的流程是：模型读了整个互联网，然后凭记忆回答。这个想象会导致完全错误的策略（比如「让模型记住我的品牌」）。</p>
+ <p>实际上，带联网能力的回答几乎都是<strong>检索增强生成</strong>（RAG）：模型在回答这个问题的那一刻，去取了一批文档，把其中几段放进自己的上下文窗口，然后基于这些段落写出答案并标注来源。<em>模型的参数里没有你的网站，模型的上下文里才有。</em>这一点决定了 GEO 的全部着力点。</p>
+
+ <div class="pipe">
+  <div class="pipe-row"><div class="pipe-n">1</div><div class="pipe-b"><b>查询理解与扇出</b><span>把用户的一句话拆成若干可检索的子查询</span></div><div class="pipe-l">你无法直接影响<br>但可以预测</div></div>
+  <div class="pipe-row"><div class="pipe-n">2</div><div class="pipe-b"><b>检索</b><span>对每个子查询取回候选文档（词法 + 向量混合）</span></div><div class="pipe-l">最大的杠杆<br>≈ 传统 SEO</div></div>
+  <div class="pipe-row"><div class="pipe-n">3</div><div class="pipe-b"><b>分块</b><span>把文档切成段，建立可被单独取用的单元</span></div><div class="pipe-l">内容结构的<br>主要作用点</div></div>
+  <div class="pipe-row"><div class="pipe-n">4</div><div class="pipe-b"><b>重排</b><span>用更贵的模型给候选段打分，截到少数几段</span></div><div class="pipe-l">相关性与<br>可取用性</div></div>
+  <div class="pipe-row"><div class="pipe-n">5</div><div class="pipe-b"><b>上下文装配</b><span>决定哪几段进窗口、按什么顺序排</span></div><div class="pipe-l">位置偏置<br>发生在这里</div></div>
+  <div class="pipe-row"><div class="pipe-n">6</div><div class="pipe-b"><b>生成与引用归因</b><span>写出答案，把句子映射回来源</span></div><div class="pipe-l">表述清晰度<br>与可复述性</div></div>
+ </div>
+
+ <h3>第 1 层：查询理解与扇出</h3>
+ <p>用户问「预算两万以内适合通勤的电动车怎么选」，这句话不能直接拿去检索——它包含至少四个可独立检索的子问题：价格区间、通勤场景的需求、选购维度、具体型号比较。</p>
+ <p>现代 AI 搜索会把它拆开。Google 把这个机制称为<strong>查询扇出</strong>（query fan-out）：围绕一个提问并行发起多个相关子搜索，再把结果合起来 <a href="#r6">[6]</a>。ChatGPT 的搜索同样包含查询改写环节，把用户问题重写成一个或多个检索查询 <a href="#r8">[8]</a>。</p>
+ <p>这一层带来一个重要推论。<em>你的页面要竞争的不是用户打出的那句话，而是系统替他拆出来的那些句子。</em>第三方测量支持这个推论：Surfer 对一万个关键词的分析称，同时在主查询和扇出子查询下都有排名的页面，被 Google AI Overviews 引用的概率要高出 161% <a href="#r7">[7]</a>。</p>
+ <div class="notice">
+  <span class="label">这个数字怎么读</span>
+  <p>161% 来自一家工具商的自有数据，没有公开方法学，属 <span class="ev ev-c">C 级</span>。但它指向的<strong>方向</strong>和机制一致，也和第 4 层的实验结论一致，所以可以当作「值得按这个方向设计」，不能当作「能复现这个幅度」。</p>
+ </div>
+ <p>操作含义：扇出意味着覆盖面比深度更重要。一篇把「两万以内电动车」从价格、续航、维保、保值率、路权各个角度都讲到的文章，会命中更多条子查询；一篇只在价格这一维做到极致的文章，只能进一条扇出的候选集。<strong>这是 GEO 里少见的一个方向和老派「做全面的主题覆盖」完全一致的点。</strong></p>
+
+ <h3>第 2 层：检索——最大的那个杠杆</h3>
+ <p>每个子查询会去索引里取回候选文档。这里是整个管道里最贵重的一层，因为<em>没有被取回的文档，在后面五层里都不存在</em>。</p>
+ <p>检索通常是混合的：</p>
+ <ul>
+  <li><strong>词法检索</strong>（BM25 一类）靠词项匹配，对专有名词、型号、人名、精确短语特别有效。你的页面如果根本没出现用户会用的那个词，词法检索取不到它。</li>
+  <li><strong>向量检索</strong>靠语义相似度，能处理「通勤」和「上下班代步」这样的同义表达。它的代价是对<strong>段落的语义纯度</strong>敏感：一段话如果同时讲三件事，它的向量会落在三者之间的空处，和任何一个具体问题都不够近。</li>
+ </ul>
+ <p>关键事实：<strong>大多数生成式引擎没有自建一套全新的网页索引，而是建在既有搜索基础设施上。</strong>OpenAI 的文档说明 ChatGPT 搜索使用第三方搜索提供方，并向 Bing 发送去标识化的查询，同时用自己的 <code>OAI-SearchBot</code> 抓取页面 <a href="#r8">[8]</a>。Google 的 AI Overviews 按设计就是基于 Google 已经检索和排序过的结果来合成的 <a href="#r6">[6]</a>。</p>
+ <div class="key">
+  <span class="label">这条推论值得单独记住</span>
+  <p>既然候选集来自既有索引，那么<strong>传统 SEO 不是 GEO 的竞争对手，是 GEO 的入场券</strong>。这一点在基准实验里得到了最强的支持：C-SEO Bench 发现「检索返回的初始排序，对文档在 LLM 眼中的重要性起着远为主导的作用」，并据此断言传统的检索排名方法「对会话式搜索引擎仍然是必要的」<a href="#r2">[2]</a>。<span class="ev ev-a">A 级</span></p>
+ </div>
+
+ <h3>第 3 层：分块——为什么单位从页面变成了段落</h3>
+ <p>取回的文档不会整篇塞进模型。它会被切成若干<strong>块</strong>（chunk），每块独立做向量、独立参与后面的打分。这一层是「内容结构」这件事唯一真正的作用点。</p>
+ <p>切法各家不同，也都不公开：块的大小、重叠量、切分策略是黑箱，而且你无法看到某次引用取走了哪一块。所以关于分块的几乎所有具体建议（「段落不要超过 120 字」之类）都属于 <span class="ev ev-c">C 级</span>的机制推断，没有一手证据。</p>
+ <p>但有一个结构性事实是可靠的，而且它不依赖具体切法：</p>
+ <div class="key">
+  <span class="label">自足性</span>
+  <p>一个块被取走以后，<strong>它周围的上下文不跟着走</strong>。如果你的关键结论写成「如上所述，第二种方案更合适」，这一块被单独取出时是无意义的——「如上所述」指向的那段没有被取走。<em>自足性不是写作风格偏好，是检索单位决定的硬约束。</em><span class="ev ev-b">B 级</span></p>
+ </div>
+ <p>有一个可以量化的旁证：Claude 的 web search 工具在返回引用时，只给出它所引用文本的最多 150 个字符 <a href="#r9">[9]</a>。这类接口层面的限制说明，<strong>在归因环节真正流转的文本单位非常小</strong>。你的论证可以很长，但承载结论的那一句必须能独立站住。</p>
+ <p>由此可以推出几条具体的写法，它们的共同点是降低「取出一段后语义坍塌」的风险：</p>
+ <ul>
+  <li>标题写成<strong>问句或完整判断</strong>，而不是「背景介绍」这类功能名。标题通常会和块一起被保留，它是这一块唯一的免费上下文。</li>
+  <li>每一节<strong>先给答案再给论证</strong>。如果结论在第七段，而被取走的是第二段，你的页面贡献的是铺垫而不是结论。</li>
+  <li>数字<strong>自带单位和口径</strong>。「下降了 61%」在被单独取出时无法核对；「在触发 AI 摘要的查询上，自然点击率下降 61%」可以。</li>
+  <li>代词和跨段指代尽量在句内消解。「该方法」要改成「C-SEO Bench 测试的这十种改写方法」。</li>
+ </ul>
+
+ <h3>第 4 层：重排——相关性在这里压倒一切</h3>
+ <p>候选段可能有几百个，但上下文窗口只装得下几个。中间这一步是重排：用一个更贵的模型给每个候选段打分，然后截断。</p>
+ <p>重排器的内部评分维度没有一家公布过。第三方的描述一般是「相关性、可取用性、可靠性」这一类 <a href="#r8">[8]</a>，这些都是推断。但有一个方向性结论是有实验支持的，而且很硬：</p>
+ <p><strong>查询与文档的相关性，以及文档在上下文中的位置，是主要的决定因素；而通用的内容改写启发法迁移性很差。</strong>这是 2026 年那篇 GEO 批判性综述给出的高置信度评级 <a href="#r3">[3]</a>。换句话说，「把文章改得更权威、更有文采、术语更专业」这一类改写，在重排这一层拿不到稳定收益——真正起作用的还是「这一段是不是确实在回答这个子问题」。</p>
+
+ <h3>第 5 层：上下文装配——位置偏置</h3>
+ <p>入选的几段要按某个顺序排进窗口。这一步看似无关紧要，实际上是整条管道里被量化得最清楚的一个效应。</p>
+ <p>C-SEO Bench 的结论是：<strong>文档在输入上下文中的位置，对 LLM 如何排序和选取内容具有主导性的影响</strong>，而且精巧的内容修改「常常被文档排序上的改进所压过」<a href="#r2">[2]</a>。排在前面的位置带来的收益最大。</p>
+ <p>这一层你无法直接操作——顺序由前面几层的打分决定。但它解释了为什么第 2 层的杠杆那么大：<em>你能影响的是进入候选集的概率和初始排名，而初始排名会通过位置偏置被放大一次。</em></p>
+
+ <h3>第 6 层：生成与引用归因</h3>
+ <p>最后一步，模型基于窗口里的几段写出答案，并把句子映射回来源。这里有两个值得注意的细节：</p>
+ <p><strong>一是引用和使用不是一回事。</strong>模型可能读了你的段落、吸收了你的事实，但在归因时标注了另一个来源——比如一个说同样事实但表述更接近答案句式的来源。这意味着「被引用数」低估了内容的实际影响，也意味着表述上的歧义会让你的贡献被归给别人。</p>
+ <p><strong>二是矛盾会被当作风险处理。</strong>如果你的段落和窗口里其他几段彼此冲突，生成模型倾向于采用多数或更稳妥的那一侧，或者干脆回避这个点。这产生一个不太舒服但真实的推论：<em>一个与主流共识相左的正确观点，在生成式引擎里天然处于劣势</em>——除非它被足够多的其他来源复述过。这不是算法的恶意，是 RAG 架构里的保守倾向。</p>
+
+ <div class="wrong">
+  <span class="label">顺手清掉三个误解</span>
+  <p><strong>「要让模型记住我的品牌。」</strong>——联网回答不依赖参数记忆，依赖那一刻取回的文档。你能影响的是检索，不是记忆。预训练数据里有你当然更好，但那不是可操作项。</p>
+  <p><strong>「权重」这个比喻在 GEO 里是错的。</strong>——SEO 里有一个排序函数，谈权重是有意义的。GEO 里有六层串联的筛子，每层的失败模式不同。问「GEO 的权重是什么」，等于问「六道关卡的及格线加权平均是多少」——这个数不存在。正确的问法是：<em>我断在第几层。</em></p>
+  <p><strong>「AI 搜索不看排名了。」</strong>——Ahrefs 的观测称只有 38% 的 AI Overviews 引用来自该查询的自然前十名 <a href="#r7">[7]</a>，这个数字常被用来支持「排名不重要了」。但它只说明「不是同一个查询的前十名」，而扇出机制告诉我们引用来自<strong>子查询</strong>的排名。排名的作用没有消失，只是作用在一组你看不见的查询上。</p>
+ </div>
+</section>
+
+<section id="s4">
+ <span class="h2num">PART 04</span>
+ <h2>各家实现的差异</h2>
+ <p class="dek">「AI 搜索」不是一个东西。同一篇内容在不同引擎里的命运可能完全相反，而原因往往不是算法，是索引来源。</p>
+
+ <h3>Google：AI Overviews 与 AI Mode 是两种东西</h3>
+ <p>容易混为一谈，但机制不同。<strong>AI Overviews</strong> 是结果页顶部的摘要，它按设计就建立在 Google 已经检索并排序好的结果之上——换句话说，它的候选集几乎就是传统搜索的候选集。<strong>AI Mode</strong> 在此之上加了查询扇出，会围绕子话题并行跑多次搜索再合并 <a href="#r6">[6]</a>。</p>
+ <p>对策略的含义：如果你的目标是 AI Overviews，传统 SEO 的收益几乎可以直接转移；如果目标是 AI Mode，还要加上「子话题覆盖面」这一维。</p>
+ <p>关于结构化数据，Google 在 2026 年 5 月发布的生成式 AI 搜索指南里直接说明：<em>AI Overviews 和 AI Mode 不需要特殊的 schema</em> <a href="#r5">[5]</a>。这是一方声明，分量很重，第 6 节会把它和实验数据并起来看。</p>
+
+ <h3>ChatGPT：候选集的来源不在 Google</h3>
+ <p>这是最多人踩的坑。OpenAI 的文档说明 ChatGPT 搜索使用第三方搜索提供方、向 Bing 发送去标识化查询，同时用自己的 <code>OAI-SearchBot</code> 抓取页面 <a href="#r8">[8]</a>。Seer Interactive 的观测称约 87% 的 ChatGPT 引用能对上 Bing 同查询的自然结果，而对上 Google 的只有 56% <a href="#r8">[8]</a>。</p>
+ <div class="notice">
+  <span class="label">一个有用的诊断</span>
+  <p>如果你「Google 排名很好但 ChatGPT 从不引用」，<strong>第一个要查的不是内容，是 Bing Webmaster Tools 里的收录情况</strong>。这是整篇文章里投入产出比最高的一次检查：成本十分钟，而且它检查的是第 2 层——断在第 2 层的话，后面怎么改内容都没有意义。<span class="ev ev-b">B 级</span></p>
+  <p>同一个工具还有附加价值：Bing Webmaster Tools 会显示引用计数，以及「AI 在检索内容时使用的关键短语」的抽样 <a href="#r9">[9]</a>。这是少数能让你反推扇出子查询的公开窗口之一。</p>
+ </div>
+ <p>另一个来自同类观测的反面数字值得一并记住：有分析称「占据 Bing 前三名」与「实际被 ChatGPT 引用」的吻合率只有约 7% <a href="#r8">[8]</a>。两个数字（87% 和 7%）并不矛盾：前者说引用<strong>几乎总在</strong> Bing 的结果集里（必要条件），后者说进了 Bing 前三<strong>远不保证</strong>被引用（不充分条件）。</p>
+ <p>这正是必要条件与充分条件的区别，也是 GEO 工作应有的心态：<em>第 2 层决定你有没有资格，第 3 到 6 层决定你有没有被选中。</em></p>
+
+ <h3>爬虫：一个经常被忽略的硬门</h3>
+ <p>生成式引擎用的不是 Googlebot。常见的几个 user-agent 包括 <code>GPTBot</code>、<code>OAI-SearchBot</code>、<code>ClaudeBot</code>、<code>PerplexityBot</code>、<code>Google-Extended</code> 等，它们各自对应不同用途（训练、搜索取用、实时抓取）。</p>
+ <p>这里的失败模式非常朴素，但在实践中极常见：</p>
+ <ul>
+  <li><code>robots.txt</code> 里有一条历史遗留的 <code>Disallow</code>，是两年前为「防止 AI 抓取」加的，现在没人记得。</li>
+  <li>CDN 或 WAF 的 bot 防护规则把这些 user-agent 按「未知爬虫」限流或返回 403。这一条尤其隐蔽，因为它不在你的代码库里，日志也常常不在同一个面板。</li>
+  <li>内容依赖客户端 JavaScript 渲染。Googlebot 会执行脚本，<strong>但不要假定每个 AI 爬虫都会</strong>。</li>
+ </ul>
+ <p>这三条的共同点：它们都在第 2 层之前，属于「有没有资格进入管道」的问题。它们也都不需要内容创意，只需要有人去看一遍日志。<em>这是 GEO 里唯一一类「检查一次就能永久受益」的工作。</em></p>
+
+ <h3>中文平台：生态边界比算法更决定命运</h3>
+ <p>这一节单独放在第 11 节展开，因为它改变的不是技巧而是前提。先给结论：<strong>在中文环境里，「内容在哪个平台上」通常比「内容怎么写」更决定它会不会被引用。</strong></p>
+</section>
+
+<section id="s5">
+ <span class="h2num">PART 05</span>
+ <h2>SEO 看重的权重：清点一遍</h2>
+ <p class="dek">把这一侧先摆清楚，才能看出 GEO 到底继承了什么、丢掉了什么。</p>
+
+ <p>传统搜索的排序因子没有官方权重表，但经过二十多年的公开指南、专利、泄露文档和大规模相关性研究，行业对<strong>有哪些大类、以及它们的大致量级</strong>是有共识的。把它们归成五组：</p>
+
+ <div class="table-wrap">
+ <table>
+  <caption>表 2 · 传统 SEO 的五组因子，以及它们在 GEO 管道里作用于第几层</caption>
+  <thead><tr><th>因子组</th><th>包含什么</th><th>SEO 中的量级</th><th>在 GEO 管道中</th></tr></thead>
+  <tbody>
+   <tr><td><strong>相关性</strong></td><td>查询与内容的语义与词项匹配、主题覆盖、意图匹配</td><td>最高</td><td><strong>第 2、4 层，仍然最高</strong></td></tr>
+   <tr><td><strong>链接与权威</strong></td><td>外链数量与质量、站点整体权威、品牌提及</td><td>很高</td><td>第 2 层间接起作用；第 4 层无直接证据</td></tr>
+   <tr><td><strong>技术可达性</strong></td><td>抓取、索引、渲染、站点结构、速度</td><td>门槛型</td><td><strong>第 0 层门槛，且门槛变多了</strong></td></tr>
+   <tr><td><strong>用户体验信号</strong></td><td>点击行为、停留、Core Web Vitals、移动适配</td><td>中等</td><td>基本不起作用（没有用户在你页面上）</td></tr>
+   <tr><td><strong>实体与结构</strong></td><td>结构化数据、实体消歧、知识图谱一致性</td><td>辅助型</td><td>作用方式改变，见第 6 节</td></tr>
+  </tbody>
+ </table>
+ </div>
+
+ <p>有两条继承关系值得特别点出来，因为它们和流行叙事相反：</p>
+ <p><strong>一、相关性这一组完整继承，而且地位上升。</strong>在 SEO 里，相关性要和链接、体验等因子共同决定排名；在 GEO 的第 4 层，内容改写类的操作被实验证明收益微弱，而相关性被评为主要决定因素之一 <a href="#r3">[3]</a>。相关性的相对权重其实是<em>提高</em>了。</p>
+ <p><strong>二、用户体验信号这一组大体失效了。</strong>这是最干净的一处断裂：当答案在引擎里生成、用户不访问你的页面时，你页面上的点击率、停留时长、页面速度就不再产生任何信号。<em>Core Web Vitals 对 GEO 的直接作用接近于零</em>——它仍然值得做，但理由是人类用户和传统搜索，不是 GEO。</p>
+ <p>这条断裂有一个让人不太舒服的推论：GEO 削弱的恰好是那一组「花钱就能改善」的因子，强化的是那一组「要真的懂行才能改善」的因子。对内容质量确实好的网站，这是好消息。</p>
+</section>
+
+<section id="s6">
+ <span class="h2num">PART 06</span>
+ <h2>GEO 看重的是什么：按证据排</h2>
+ <p class="dek">这一节是全文的核心。排序依据不是流行度，是证据强度——两者的顺序几乎完全相反。</p>
+
+ <h3>A 级：有实验或一方声明支持的三条</h3>
+
+ <h4><span class="ev ev-a">A 级</span>一、检索排名与上下文位置</h4>
+ <p>这是目前证据最强的一条，而且强度和其他各条不在同一个量级。C-SEO Bench 在六个领域、四个模型上系统比较后得出：检索返回的初始排序对文档的重要性起主导作用，而传统检索排名方法对会话式搜索引擎仍然必要 <a href="#r2">[2]</a>。</p>
+ <p>更有说服力的是它的对照数字。在同一张表里，所有内容改写方法的平均位次改进都在 0.1 到 0.4 之间，而单纯改善检索排名的那个基线（论文称之为 Best SEO）在零售领域的位次改进是 <strong>2.77</strong>，在视频游戏领域 1.89，在书籍 1.60，在网页问答 0.87，在新闻 0.70，在辩论 1.54 <a href="#r2">[2]</a>。</p>
+ <div class="table-wrap">
+ <table>
+  <caption>表 3 · C-SEO Bench 在 gpt-4o-mini 上的位次改进（均值 ± 标准差），节选 <a href="#r2">[2]</a></caption>
+  <thead><tr><th>方法</th><th class="num">零售</th><th class="num">视频游戏</th><th class="num">书籍</th><th class="num">网页问答</th><th class="num">新闻</th><th class="num">辩论</th></tr></thead>
+  <tbody>
+   <tr><td><strong>Best SEO（提升检索排名）</strong></td><td class="num"><strong>2.77</strong></td><td class="num"><strong>1.89</strong></td><td class="num"><strong>1.60</strong></td><td class="num"><strong>0.87</strong></td><td class="num"><strong>0.70</strong></td><td class="num"><strong>1.54</strong></td></tr>
+   <tr><td>LLM Guidance（类 llms.txt 摘要前置）</td><td class="num">0.36</td><td class="num">0.24</td><td class="num">0.14</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+   <tr><td>Content Improvement（八法合并）</td><td class="num">0.18</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+  </tbody>
+ </table>
+ </div>
+ <p class="tfoot">说明：位次改进 = 基线排名 − 优化后排名，越大越好。「—」为未达统计显著。Best SEO 一行与其余各行的差距是<strong>一个数量级</strong>。这张表是本文全部操作建议的排序依据。</p>
+ <p>位置偏置的那一半同样有实验支持：文档在上下文中的位置对 LLM 的选取有主导性影响，精巧的内容修改常被文档排序上的改进压过 <a href="#r2">[2]</a>。</p>
+ <div class="key">
+  <span class="label">把它翻译成一句话</span>
+  <p><strong>目前为止，提升 GEO 表现最可靠的方法，就是提升传统检索排名。</strong>这句话听起来像是否认了 GEO 的存在，其实不是：它是在说 GEO 的主要工作量落在一个已有成熟方法论的地方，剩下的部分（第 3、6 层）是增量而不是替代。</p>
+ </div>
+
+ <h4><span class="ev ev-a">A 级</span>二、查询与文档的相关性</h4>
+ <p>2026 年那篇覆盖 2023–2026 的 GEO 批判性综述，把「查询—文档相关性」和「上下文位置」评为主要决定因素，置信度评为高；同时指出通用启发法迁移性差 <a href="#r3">[3]</a>。这一条和 A 级第一条互为补充：第一条说「要被取回来」，这一条说「被取回来之后，靠的还是真的在回答那个问题」。</p>
+
+ <h4><span class="ev ev-a">A 级</span>三、可抓取性（门槛条件）</h4>
+ <p>这条不需要实验：如果 <code>GPTBot</code>／<code>OAI-SearchBot</code>／<code>ClaudeBot</code>／<code>PerplexityBot</code> 取不到你的页面，你就不在候选集里。它是一个布尔门，不是一个权重。放在 A 级是因为<em>它的因果链短到不需要证据</em>。</p>
+
+ <h3>B 级：多来源一致、机制说得通，但没有对照实验</h3>
+
+ <h4><span class="ev ev-b">B 级</span>四、子话题覆盖面</h4>
+ <p>扇出机制是 Google 自己描述的 <a href="#r6">[6]</a>，所以机制层面是实的；但「覆盖更多子查询能提高引用率」这一步只有第三方数据（那个 161% <a href="#r7">[7]</a>）。方向可信，幅度不可信。</p>
+
+ <h4><span class="ev ev-b">B 级</span>五、段落的自足性与答案前置</h4>
+ <p>支撑它的不是效果实验，而是架构事实：检索和引用的单位是块而非页面，而引用接口里流转的文本极短（Claude 的 web search 工具返回最多 150 字符 <a href="#r9">[9]</a>）。从这两个事实推出「关键结论要能单独站住」是短推理，但毕竟是推理。</p>
+ <p>注意要区分两件常被混在一起的事：<em>「把每段写成自足的」有机制支撑；「段落控制在 120 字以内」没有</em>。前者是设计原则，后者是编出来的参数。</p>
+
+ <h4><span class="ev ev-b">B 级</span>六、第三方提及与实体一致性</h4>
+ <p>这一条在服务商叙事里被包装成「实体权威度」，还配了 5/5 的分数。剥掉包装，剩下两个有机制支撑的成分：</p>
+ <ul>
+  <li><strong>消歧。</strong>如果你的品牌名和另外三个东西同名，检索器和生成模型都可能把你和它们混起来。保持名称、描述、所属领域在各处一致，是在帮消歧，而不是在刷分。</li>
+  <li><strong>复述冗余。</strong>第 3 节第 6 层说过，与窗口内其他来源矛盾的说法会被回避。反过来，一个被多个独立来源复述过的事实更容易被采用。这意味着<em>被别人写到，比自己写一百遍更有用</em>——这条在 SEO 里叫外链，在 GEO 里的作用机制不同（不是传递权重，是提供一致性证据），但方向一致。</li>
+ </ul>
+ <p>要诚实地说：<strong>C-SEO Bench 里那个把文档改写得「更权威」的方法（Authoritative），没有显示出显著效果</strong> <a href="#r2">[2]</a>。所以这一条的有效部分是「真的被第三方提及」，不是「让文字读起来更权威」。这两者在方案文档里常被写成同一行，实际上一个是 B 级，一个是已否证。</p>
+
+ <h4><span class="ev ev-b">B 级</span>七、时效与可见的时间标记</h4>
+ <p>机制上成立：对时效性问题，引擎需要判断内容新旧，而页面上可见的发布/更新时间是最直接的线索。平台层面也有旁证——有分析称 Kimi 在回答时效性问题时会附带原始链接和发布时间戳 <a href="#r10">[10]</a>。</p>
+ <p>但要小心一个流传很广的说法：「超过 12 到 18 个月的内容会被大幅降权。」<em>这个说法没有任何可查的依据</em>，属于把一个合理方向（时效有用）夸张成一个具体参数（18 个月的悬崖）。按它去批量重写旧内容是在浪费预算。</p>
+
+ <h3>C 级：成本低就做，不要为它排期</h3>
+
+ <h4><span class="ev ev-c">C 级</span>八、结构化数据（schema）</h4>
+ <p>这一条值得详细说，因为它是服务商清单上的头号推荐，而证据恰好相反。</p>
+ <p>Ahrefs 在 2026 年 5 月做过一次对照测试：约 1,885 个新增 JSON-LD 的页面对约 4,000 个对照页面，结果在 Google AI Mode 和 ChatGPT 上的引用变化落在噪声范围内，AI Overviews 上还略有下降 <a href="#r5">[5]</a>。Google 自己在生成式 AI 搜索指南里直接说明，AI Overviews 和 AI Mode 不需要特殊 schema <a href="#r5">[5]</a>。</p>
+ <p>另一侧有相关性研究（SISTRIX 称 Article 和 FAQPage 标记与更多引用同现，Product 标记略少），但那是相关而非因果，而且<em>带 schema 的页面本身自然排名更好</em>，这个共同原因足以解释相关 <a href="#r5">[5]</a>。</p>
+ <div class="notice">
+  <span class="label">所以 schema 要不要做</span>
+  <p><strong>要做，但理由换掉。</strong>它的价值在传统搜索的富结果、在商品类接口的数据供给、在让机器正确理解页面实体——这些都成立。它的价值<em>不</em>在「提高 AI 引用率」。把它从 GEO 方案的第一行挪到「基础设施卫生」那一栏，预算就不会被它占掉。</p>
+  <p>一句话判据：<em>schema 只是给页面上已有的内容贴标签。引擎引用的是可见文本，标签不会凭空创造内容。</em>如果一个数字只存在于 JSON-LD 里而不在正文里，它基本不会被引用。</p>
+ </div>
+
+ <h4><span class="ev ev-c">C 级</span>九、分块参数的具体数值</h4>
+ <p>前面说过了：切法是黑箱，你看不到哪一块被取走。「2 到 3 句一段」「不超过 120 词」这类数值没有一手来源 <a href="#r5">[5]</a>。按原则写（自足、答案前置），不按参数写。</p>
+
+ <h3>已否证：不要做，也不要写进方案</h3>
+
+ <h4><span class="ev ev-x">已否证</span>十、llms.txt</h4>
+ <p>这是最干净的一个案例，三类证据同向：</p>
+ <ul>
+  <li><strong>一方声明。</strong>Google 的 Gary Illyes 表示 Google 不支持 llms.txt 且没有计划支持；John Mueller 随后表示 Google 不使用 <code>llms.txt</code> 或 <code>llms-author.txt</code>，并且<em>不知道有任何其他爬虫或 LLM 确认使用它们</em>，还把它比作当年的 keywords meta 标签 <a href="#r4">[4]</a>。</li>
+  <li><strong>流量数据。</strong>Ahrefs 对 13.7 万个站点的统计称，97% 已发布的 llms.txt 文件在一个月内收到零次请求 <a href="#r4">[4]</a>。对 LLM 爬虫流量的分析也称这些 user-agent 基本跳过 <code>/llms.txt</code>，直接抓 HTML <a href="#r4">[4]</a>。</li>
+  <li><strong>实验数据。</strong>C-SEO Bench 里那个受 llms.txt 启发的方法（LLM Guidance，把生成的 markdown 摘要前置到文档）是十种方法中<strong>表现最好</strong>的一种——但「最好」的具体含义是：在六个领域里只有零售和视频游戏两处达到统计显著，位次改进分别是 0.36 和 0.24，不到 Best SEO 的七分之一；问答类任务上一处都不显著 <a href="#r2">[2]</a>。</li>
+ </ul>
+ <p>把三类证据合起来：<em>把摘要前置到文档里这个思路有一点点价值，而把摘要放在一个没人抓取的独立文件里没有价值。</em>这两件事被同一个名字（llms.txt）盖住了，这是它流传这么广的原因。</p>
+ <p>（补充一个会让人困惑的点：Chrome 的 Lighthouse 文档里有一项 llms.txt 检查，看起来和搜索侧的表态冲突。该检查标记的是配置是否损坏，不是合规门槛 <a href="#r4">[4]</a>。）</p>
+
+ <h4><span class="ev ev-x">已否证</span>十一、关键词堆砌</h4>
+ <p>连最乐观的那篇论文都否了它：Princeton 的 GEO 原始研究里，关键词堆砌是表现最差的方法之一，甚至可能降低可见性 <a href="#r1">[1]</a>。</p>
+
+ <h4><span class="ev ev-x">已否证</span>十二、添加统计数字这一类改写</h4>
+ <p>这一条最值得注意，因为它在 2024 年是被<strong>推荐</strong>的。Princeton 的研究把「添加统计数据」列为效果最强的方法之一 <a href="#r1">[1]</a>，于是它进入了几乎所有 GEO 清单。而 C-SEO Bench 用引用位次重测时，发现<strong>统计数据添加在 24 个被评估的设置中有 19 个降低了排名</strong> <a href="#r2">[2]</a>。</p>
+ <p>两篇论文为什么结论相反？下一节专门拆这件事，因为那是整个领域最重要的一课。</p>
+
+ <div class="table-wrap">
+ <table>
+  <caption>表 4 · 按证据强度重排的 GEO 做法清单（与多数流行清单的顺序基本相反）</caption>
+  <thead><tr><th>做法</th><th>证据</th><th>作用层</th><th>怎么处理</th></tr></thead>
+  <tbody>
+   <tr><td>确保 AI 爬虫可抓取、不依赖 JS 渲染</td><td><span class="ev ev-a">A</span></td><td>第 0 层</td><td>立刻查一次，永久受益</td></tr>
+   <tr><td>提升传统检索排名（含 Bing 收录）</td><td><span class="ev ev-a">A</span></td><td>第 2 层</td><td>主要预算放这里</td></tr>
+   <tr><td>真正提高查询—内容相关性</td><td><span class="ev ev-a">A</span></td><td>第 2、4 层</td><td>主要预算放这里</td></tr>
+   <tr><td>覆盖子话题（为扇出做准备）</td><td><span class="ev ev-b">B</span></td><td>第 1 层</td><td>做，按主题簇规划</td></tr>
+   <tr><td>段落自足、答案前置、标题即问题</td><td><span class="ev ev-b">B</span></td><td>第 3、6 层</td><td>做，当作写作规范</td></tr>
+   <tr><td>第三方真实提及与实体一致性</td><td><span class="ev ev-b">B</span></td><td>第 2、6 层</td><td>做，但见效慢</td></tr>
+   <tr><td>可见的发布与更新时间</td><td><span class="ev ev-b">B</span></td><td>第 4 层</td><td>做，不要按 18 个月批量重写</td></tr>
+   <tr><td>结构化数据 / schema</td><td><span class="ev ev-c">C</span></td><td>辅助</td><td>做，但归入基础卫生</td></tr>
+   <tr><td>特定的分块字数参数</td><td><span class="ev ev-c">C</span></td><td>第 3 层</td><td>不必按数值执行</td></tr>
+   <tr><td>llms.txt</td><td><span class="ev ev-x">否证</span></td><td>—</td><td>不做（十分钟成本也不值）</td></tr>
+   <tr><td>添加统计数字、引语、术语等改写</td><td><span class="ev ev-x">否证</span></td><td>—</td><td>不做（部分有害）</td></tr>
+   <tr><td>关键词堆砌</td><td><span class="ev ev-x">否证</span></td><td>—</td><td>不做</td></tr>
+  </tbody>
+ </table>
+ </div>
+</section>
+
+<section id="s7">
+ <span class="h2num">PART 07</span>
+ <h2>三篇基准论文的对读</h2>
+ <p class="dek">同一个领域，两年之内，两篇论文给出了几乎相反的结论。差别不在数据，在指标的选择——这件事本身比两篇论文的任何一条结论都更有用。</p>
+
+ <h3>2024：Princeton 的 GEO，乐观的那一篇</h3>
+ <p>「GEO」这个词来自 Aggarwal 等人 2024 年发表在 KDD 的论文 <a href="#r1">[1]</a>。它做了两件事：建了一个基准（GEO-bench，一万条跨领域查询），并提出了可见性指标。</p>
+ <p>它测试了九种优化方法对比未优化基线，结论是其中<strong>添加统计数据、引用来源、添加引语</strong>表现最强，关键词堆砌表现最差。摘要层面的说法是，这些方法在多样化查询上可以把可见性提升<strong>最多 40%</strong>（更早的版本里是 37%）<a href="#r1">[1]</a>。</p>
+ <p>这篇论文造就了整个 GEO 行业的话术。但要注意它的两个指标是什么：</p>
+ <ul>
+  <li><strong>位置调整词数</strong>（Position-Adjusted Word Count）：被引用句子的词数，按它在答案中的位置做衰减。</li>
+  <li><strong>主观印象</strong>（Subjective Impression）：用 GPT-3.5 在相关性、影响力、独特性等七个子维度上打的综合分。</li>
+ </ul>
+ <p>「最多 40%」这个数字也需要读法：它是特定方法在特定领域上的<strong>上界</strong>，不是平均效应；有二手分析称在真实引擎上该效应降到约 22% <a href="#r1">[1]</a>（这个 22% 我没有在原文中核到，当作第三方说法）。</p>
+
+ <h3>2025：C-SEO Bench，否定的那一篇</h3>
+ <p>C-SEO Bench（NeurIPS Datasets &amp; Benchmarks 2025）把这件事重做了一遍，规模更大、设置更接近真实 <a href="#r2">[2]</a>。它的配置值得摊开，因为细节决定了结论的分量：</p>
+ <div class="table-wrap">
+ <table>
+  <caption>表 5 · C-SEO Bench 的实验配置 <a href="#r2">[2]</a></caption>
+  <thead><tr><th>项目</th><th>内容</th></tr></thead>
+  <tbody>
+   <tr><td>方法数</td><td>10 种白帽方法：其中 8 种直接取自 Princeton 的 GEO（Authoritative、Statistics、Citations、Fluency、Unique Words、Technical Terms、Simple Language、Quotes），另加 Content Improvement（八法合并）与 LLM Guidance（受 llms.txt 启发的摘要前置）</td></tr>
+   <tr><td>任务与领域</td><td>两类任务、六个领域。商品推荐：零售（500 查询 / 5,000 文档）、视频游戏（436 / 4,360）、书籍（249 / 2,245）；问答：网页（300 / 1,500）、新闻（294 / 2,375）、辩论（142 / 880）。合计 1,921 条查询、16,360 份文档</td></tr>
+   <tr><td>回答模型</td><td>gpt-4o-mini、claude-3-5-haiku、o3、o4-mini（改写用 gpt-4o-mini）</td></tr>
+   <tr><td>核心指标</td><td><strong>引用位次的改进</strong>（Δ = 基线排名 − 优化后排名），显著性用右尾 Wilcoxon 符号秩检验 + Holm-Bonferroni 校正</td></tr>
+   <tr><td>关键创新</td><td><strong>采纳率</strong>：优化文档占全部文档的比例，从 10%（一个采纳者）到 100%（十个采纳者）。Princeton 的设置只有一个采纳者</td></tr>
+  </tbody>
+ </table>
+ </div>
+
+ <p>结论是负面的，而且很硬：</p>
+ <ul>
+  <li>论文原话：「在 54 个案例中，我们只发现三个排名改进达到统计显著。」达到显著的只有 LLM Guidance（零售、视频游戏）和 Content Improvement（零售）<a href="#r2">[2]</a>。</li>
+  <li>「我们没有发现对问答任务有效的方法。」对 Haiku 3.5 模型也没有任何有效方法 <a href="#r2">[2]</a>。</li>
+  <li>不只是无效，很多是有害的：Statistics 在 24 个被评估设置中有 19 个显著降低排名；Haiku 3.5 在商品推荐上有 30 个案例中的 26 个显著为负；o4-mini 在问答上 30 个中有 19 个显著为负 <a href="#r2">[2]</a>。</li>
+ </ul>
+ <p>还有一个细节特别能说明问题。即使是表现最好的 LLM Guidance 在零售领域，拆开看是：<strong>61.0% 的排名没有变化，26.2% 变好，12.8% 变差</strong>，作者说这些位移「既有正也有负，部分互相抵消」<a href="#r2">[2]</a>。</p>
+ <div class="key">
+  <span class="label">这意味着什么</span>
+  <p>「有效的 GEO 方法」在最乐观的那一格里的真实形状是：<em>四次里有一次变好，八次里有一次变差，其余不动。</em>一个只做了几次 A/B 的案例研究，完全有可能抽到那 26.2%，然后把它写成方法论卖掉。<strong>这就是为什么 GEO 领域的案例研究基本不可信——不是因为造假，是因为样本量太小而效应太噪。</strong></p>
+ </div>
+
+ <h3>为什么两篇结论相反：指标选择</h3>
+ <p>C-SEO Bench 的作者自己给出了解释：他们把 Princeton 的乐观结果归因于<strong>用了词数而不是引用位次作为指标</strong>，并说两篇论文关于「LLM 偏好什么」的结果其实「并不互相矛盾」<a href="#r2">[2]</a>。</p>
+ <p>这句话值得咀嚼。把统计数字塞进文档，确实会让 LLM 在复述时引用<em>更多字</em>（词数指标上涨）；但不会让你的文档在<em>候选排序</em>里前移（位次指标不动或后退）。两者都是真的，但只有后者对应商业结果——因为决定你有没有进那几个席位的是位次，不是进去之后被摘走多少字。</p>
+ <div class="notice">
+  <span class="label">一条可以带走的通用判据</span>
+  <p><strong>读任何一份 GEO 研究或案例，先问它测的是哪个量。</strong>「可见性提升 40%」和「引用位次改进 0.36」可以来自同一批内容。指标选得宽松，结论就乐观；指标贴近商业结果，结论就苛刻。这个领域里绝大多数令人振奋的数字，都来自前一类指标。</p>
+ </div>
+
+ <h3>第三个发现：拥塞与零和</h3>
+ <p>采纳率这个变量是 C-SEO Bench 最有价值的设计。结论：随着采纳者增加，整体收益递减，呈现「拥塞的、零和的」性质 <a href="#r2">[2]</a>。</p>
+ <p>这解释了一个在实践中常见的现象：某个技巧在小众领域有效，在竞争激烈的领域完全无效。不是因为大领域的算法不同，是因为<em>在大领域里所有人都已经做了那个技巧</em>。于是一个相对优势变成了一个基线成本——你做了不会赢，不做会输。这类项目在预算表上应该归入「维持」而不是「增长」。</p>
+
+ <h3>2026：综述与真实环境的复核</h3>
+ <p>这两年又出了几篇值得知道的工作，方向一致：</p>
+ <ul>
+  <li><strong>批判性综述</strong>（覆盖 2023–2026）：把查询—文档相关性和上下文位置评为主要决定因素、置信度高；并指出通用启发法迁移性差，上下文顺序和相关性常常占主导 <a href="#r3">[3]</a>。</li>
+  <li><strong>LIVE-GEO</strong>：专门检验 GEO 的收益能否在真实网络环境中存活 <a href="#r3">[3]</a>。这个研究方向本身就说明了问题——离线基准上的收益需要单独验证能否迁移到线上。</li>
+  <li><strong>GEO-Bench（排名操纵）</strong>与<strong>大规模品牌可见性测量</strong>：前者关注操纵的可行性边界，后者关注跨引擎的测量方法 <a href="#r3">[3]</a>。</li>
+ </ul>
+ <p>要公平地说出 C-SEO Bench 自己承认的局限：它只覆盖白帽方法，没有评估模型对恶意操纵的鲁棒性，没有检验传统 SEO 与 C-SEO 的交互作用，只测了商业闭源模型，没有研究超出上下文窗口的长文档，数据集是纯英文的 <a href="#r2">[2]</a>。</p>
+ <p>最后一条对中文读者尤其重要：<em>所有这些实验都在英文语料上做的。</em>中文环境的平台结构（第 11 节）差别很大，这些结论的方向大概可以迁移，幅度不能。</p>
+ <div class="notice">
+  <span class="label">一处我没能核实的矛盾</span>
+  <p>为了准确，把核对过程中的一个问题也写出来：论文正文说「54 个案例」里只有三个显著，但表 3、表 4 展示的是 10 种方法 × 6 个领域 = 60 格，论文没有解释 54 这个数怎么来的。另外有迹象显示 o3 模型在视频游戏领域也有显著结果，与「只有三个」的表述存在张力。<strong>这不影响论文的主结论方向</strong>（内容改写收益微弱、检索排名主导），但引用具体格数时应当留这个余量。</p>
+ </div>
+</section>
+
+<section id="s8">
+ <span class="h2num">PART 08</span>
+ <h2>怎么才能做好 GEO：五层操作</h2>
+ <p class="dek">顺序本身就是方法。按管道层级从低到高做，因为低层不通的时候，高层的优化全部作废。</p>
+
+ <p>先说这份清单的组织原则，它和市面上的清单有一处关键不同。<strong>常见清单是按「做法类型」组织的</strong>（技术类、内容类、品牌类），于是你无法判断先做哪个；<strong>这份是按管道层级组织的</strong>，而管道是串联的——第 2 层不通，第 3 层的工作产出为零。</p>
+ <p>所以这份清单可以当作一个排障流程，而不只是一张待办表。</p>
+
+ <h3>第 0 层：别做的事（先把预算省出来）</h3>
+ <div class="check">
+  <div><div class="mk">✕</div><div><b>不要建 llms.txt，也不要在方案里保留这一行</b><p>第 6 节给了三类同向证据。它的真正成本不是那十分钟，是它占住了方案的第一行，让真正有效的事排到了第二页。<span class="ev ev-x">已否证</span></p></div></div>
+  <div><div class="mk">✕</div><div><b>不要为了「加统计数据、加引语、加术语」重写内容</b><p>Statistics 在 24 个设置中有 19 个显著降低排名 <a href="#r2">[2]</a>。如果你的内容本来就有数据，保留；为了 GEO 去塞，有害。<span class="ev ev-x">已否证</span></p></div></div>
+  <div><div class="mk">✕</div><div><b>不要买「保证被 AI 引用」的服务</b><p>没有一家引擎公布排序因子，没有人能保证单次入选。遇到承诺引用率的报价，看它的指标定义——大概率是「提及量」这类宽口径指标。</p></div></div>
+  <div><div class="mk">✕</div><div><b>不要把 Core Web Vitals、页面速度当作 GEO 项目</b><p>用户不会访问你的页面，行为信号不产生。该做，但记在传统 SEO 和用户体验的账上，不要让它冒领 GEO 预算。</p></div></div>
+  <div><div class="mk">✕</div><div><b>不要为「18 个月内容会过期」批量重写旧文</b><p>这个参数没有可查来源。更新该更新的（事实变了的），不要按日期扫一遍。</p></div></div>
+ </div>
+
+ <h3>第 1 层：可被取用（门槛，一次性工作）</h3>
+ <p>这一层的全部内容是：<em>让那些爬虫能拿到完整的 HTML。</em>五项检查，一个下午能做完，而且做完基本不用再碰。</p>
+ <div class="check">
+  <div><div class="mk">1</div><div><b>逐条审 robots.txt 里针对 AI user-agent 的规则</b><p>重点查历史遗留的 <code>Disallow</code>。注意区分用途：<code>GPTBot</code> 偏训练抓取，<code>OAI-SearchBot</code> 服务于搜索取用，<code>Google-Extended</code> 控制生成式用途。把它们全关掉等于主动退出；只关训练、放开搜索取用，是一个合理的中间立场。</p></div></div>
+  <div><div class="mk">2</div><div><b>查 CDN / WAF 的 bot 规则</b><p>最隐蔽的一处。很多站点的 403 不来自 robots.txt 而来自边缘防护把这些 UA 判成未知爬虫。<strong>验证方法：用这些 UA 直接请求自己的页面，看返回码和返回体。</strong>不要只看配置，要看实际响应。</p></div></div>
+  <div><div class="mk">3</div><div><b>确认核心内容在初始 HTML 里，不依赖客户端渲染</b><p>Googlebot 会执行 JS，不要假定每个 AI 爬虫都会。验证方法：<code>curl</code> 取一次页面，在返回的源码里搜索你的关键结论句。搜不到就是问题。</p></div></div>
+  <div><div class="mk">4</div><div><b>在 Bing Webmaster Tools 里确认收录</b><p>这是本层投入产出比最高的一项。ChatGPT 的候选集主要来自 Bing <a href="#r8">[8]</a>，而很多团队从来没看过自己在 Bing 的收录状况。顺带可以看引用计数与「AI 检索时使用的关键短语」抽样 <a href="#r9">[9]</a>。</p></div></div>
+  <div><div class="mk">5</div><div><b>在服务器日志里给 AI 爬虫建一个分组</b><p>这是整个 GEO 工作里<strong>最早能看到信号的地方</strong>，比任何引用监测工具都早：爬虫的访问频次和覆盖路径，是「你的内容进没进候选池」的直接读数。第 9 节会用到它。</p></div></div>
+ </div>
+
+ <h3>第 2 层：可被检索（主要预算放这里）</h3>
+ <p>这一层就是传统 SEO，不需要新方法论。但有三处侧重点和纯 SEO 不同：</p>
+ <div class="check">
+  <div><div class="mk">1</div><div><b>按「主题簇」而不是「关键词」规划，为扇出做准备</b><p>扇出会把一个提问拆成多个子问题 <a href="#r6">[6]</a>。所以要问的不是「我要排哪个词」，而是「用户的这个意图会被拆成哪五六个子问题，我每个都有东西可答吗」。<strong>具体做法：把一个核心问题写成十条子问句，逐条检查自己有没有一段话能单独回答它。</strong>空着的那几条就是内容计划。</p></div></div>
+  <div><div class="mk">2</div><div><b>把 Bing 当作一等公民，不是 Google 的附属</b><p>两个索引的覆盖和排序不同。如果 ChatGPT 是你的目标渠道，Bing 的排名就是你的第 2 层指标，不是 Google 的。</p></div></div>
+  <div><div class="mk">3</div><div><b>真实的第三方提及，优先于链接数量</b><p>机制不同：在 GEO 里，第三方提及的作用是提供「一致性证据」（第 3 节第 6 层），而不是传递权重。所以一次被业内媒体准确描述，胜过十条目录型外链。</p></div></div>
+ </div>
+ <p>要再强调一次这一层的分量：实验里 Best SEO 的位次改进是 2.77，所有内容改写方法加起来不到 0.4 <a href="#r2">[2]</a>。<em>如果你的 GEO 预算有 80% 花在了内容改写上，而不是让更多内容在更多子查询上被检索到，那个比例就倒过来了。</em></p>
+
+ <h3>第 3 层：可被切片（写作规范，长期收益）</h3>
+ <p>这一层的全部目标：让每一段在被单独取出后仍然成立。四条规范：</p>
+ <div class="check">
+  <div><div class="mk">1</div><div><b>标题写成完整判断或问句</b><p>「结构化数据要不要做」好于「关于 schema」；「schema 不会提高 AI 引用率，但仍该做」更好——标题常随块一起保留，它是这一块唯一的免费上下文。<span class="ev ev-b">B 级</span></p></div></div>
+  <div><div class="mk">2</div><div><b>答案前置：每节第一句就是结论</b><p>如果结论在第七段而取走的是第二段，你贡献的是铺垫。论证可以在结论之后展开——人类读者也更喜欢这个顺序。</p></div></div>
+  <div><div class="mk">3</div><div><b>数字自带口径</b><p>「下降 61%」不可核；「在触发 AI 摘要的查询上，自然点击率下降 61%，样本来自 2025 年某机构研究」可核。<strong>这条还有一个副作用：它让你自己也发现了哪些数字其实说不清楚。</strong></p></div></div>
+  <div><div class="mk">4</div><div><b>句内消解指代</b><p>「该方法」改成「C-SEO Bench 测试的那十种改写方法」。「如上所述」这类跨段指代，在块被取走时直接失效。</p></div></div>
+ </div>
+ <div class="notice">
+  <span class="label">这一层有个额外的好处</span>
+  <p>上面四条，<strong>每一条对人类读者也是改善</strong>。这是 GEO 里难得的一处非零和：和那些被广泛传播后就失效的技巧不同，「写得更可被单独引用」这件事即使所有人都做了，你的内容也不会变差。<em>凡是只对机器有效、对人无效的做法，都会随采纳率贬值；对人也有效的做法不会。</em></p>
+ </div>
+
+ <h3>第 4 层：可被归因（慢，但不可替代）</h3>
+ <div class="check">
+  <div><div class="mk">1</div><div><b>实体一致性：名称、描述、领域在各处一字不差</b><p>这是在帮消歧，不是在刷权威分。官网、百科、社交资料、行业目录、第三方报道里的描述应当可以对上。同名干扰越多，这件事越值钱。<span class="ev ev-b">B 级</span></p></div></div>
+  <div><div class="mk">2</div><div><b>让别人复述你的事实</b><p>第 6 层对矛盾来说是保守的，对冗余来说是友好的。一个被多个独立来源说过的事实更容易被采用。<strong>注意这和「把文字改得更权威」是两件事</strong>——后者在实验里无效 <a href="#r2">[2]</a>。</p></div></div>
+  <div><div class="mk">3</div><div><b>进入目标引擎的内容生态</b><p>中文环境尤其如此（第 11 节）。如果某个引擎的信源高度集中在自家平台，那么「在那个平台上有内容」是前置条件，不是渠道选择。</p></div></div>
+  <div><div class="mk">4</div><div><b>页面上可见的发布与更新时间</b><p>放在可见正文里，不要只放在 meta。<span class="ev ev-b">B 级</span></p></div></div>
+ </div>
+
+ <h3>第 5 层：可被复述（最后的一道打磨）</h3>
+ <p>这一层处理的是第 6 层的归因环节：模型用了你的内容，但会不会把来源标给你。</p>
+ <div class="check">
+  <div><div class="mk">1</div><div><b>关键结论用一个句子说完，不要跨句</b><p>归因是句级或更细的。一个被拆成三句话才说完的结论，归因时容易断。</p></div></div>
+  <div><div class="mk">2</div><div><b>给出别人没有的东西</b><p>这是全文最不像技巧的一条，也是唯一不会被采纳率稀释的一条。一手数据、自己的实验、原始访谈、独有的样本——当你的段落是窗口里<em>唯一</em>能回答这个子问题的那一段时，前面所有层的优化都成了余量。这不是优化问题，是内容问题。</p></div></div>
+  <div><div class="mk">3</div><div><b>和主流共识冲突时，把证据写在同一段里</b><p>第 6 层对矛盾保守。如果你的结论确实和多数来源相反，就在同一段里给出方法和数据，让这一段自己带着证据走——否则它会在冲突裁决里被安静地丢掉。</p></div></div>
+ </div>
+
+ <div class="key">
+  <span class="label">整份清单压成三句话</span>
+  <p><strong>一、</strong>先确认爬虫能拿到你的 HTML，再谈其他任何事。<br>
+  <strong>二、</strong>主要预算投在「让更多内容在更多子查询上被检索到」，这是唯一有一个数量级证据支持的杠杆。<br>
+  <strong>三、</strong>内容上只做那些<em>对人类读者也成立</em>的改动；只对机器有效的技巧会随采纳率贬值，而且其中不少已被实验证明有害。</p>
+ </div>
+</section>
+
+<section id="s9">
+ <span class="h2num">PART 09</span>
+ <h2>测量：怎么知道有没有用</h2>
+ <p class="dek">GEO 的输出是随机的。这一个性质决定了测量方法，也决定了为什么大多数 GEO 案例研究不可信。</p>
+
+ <h3>先承认噪声的量级</h3>
+ <p>同一个问题问两次，引用的来源可能不同。这不是 bug：温度采样、索引更新、扇出子查询的随机性都会造成差异。前面引过的那个拆解已经给出了量级——最乐观的那个方法在最有效的那个领域里，<strong>61% 不变、26% 变好、13% 变差</strong> <a href="#r2">[2]</a>。</p>
+ <p>所以：<em>单次观察、甚至十次观察，都不构成证据。</em>「我改了页面，然后 ChatGPT 引用了我」这句话里没有信息。</p>
+ <div class="wrong">
+  <span class="label">为什么 GEO 案例研究基本不可信</span>
+  <p>不是因为造假。典型的案例研究流程是：改一批页面 → 过两周 → 问几十个问题 → 发现引用变多了 → 写成方法论。这个流程里至少有四个致命缺陷：<strong>没有对照组</strong>（同期这些页面的传统排名也可能在涨）、<strong>样本量远小于效应噪声</strong>、<strong>只报告正例</strong>（改了没效果的项目不会被写成案例）、<strong>混杂变量</strong>（往往同时做了内容扩充和技术修复，无法归因到哪一项）。</p>
+  <p>最后一点最常见：一个团队同时做了「修 robots.txt」和「全文加 schema」，然后把效果归给了 schema。而第 6 节的对照实验说明，真正起作用的那一半几乎确定是前者。</p>
+ </div>
+
+ <h3>四个值得追踪的指标</h3>
+ <div class="table-wrap">
+ <table>
+  <caption>表 6 · GEO 指标体系，按获取难度排序</caption>
+  <thead><tr><th>指标</th><th>定义</th><th>怎么取</th><th>噪声</th></tr></thead>
+  <tbody>
+   <tr><td><strong>AI 爬虫覆盖率</strong></td><td>被 AI 爬虫抓取过的页面占全站可索引页面的比例，以及抓取频次</td><td>服务器日志按 UA 分组</td><td>很低</td></tr>
+   <tr><td><strong>引用份额</strong></td><td>在一组固定提问中，你的域名被引用的问题数 ÷ 总问题数</td><td>固定提问集 + 多次重复采样</td><td>高</td></tr>
+   <tr><td><strong>提及份额</strong></td><td>答案正文里提到你的品牌/产品的问题比例（不一定带链接）</td><td>同上，需文本匹配</td><td>高</td></tr>
+   <tr><td><strong>来源重合度</strong></td><td>被引用来源与你在 Bing / Google 的排名的吻合程度</td><td>引用抓取 + 排名数据对齐</td><td>中</td></tr>
+   <tr><td><strong>AI 来源的转化质量</strong></td><td>来自 AI 引擎 referrer 的会话的转化率</td><td>分析工具按来源拆分</td><td>中，量小</td></tr>
+  </tbody>
+ </table>
+ </div>
+
+ <h4>第一个指标最被低估</h4>
+ <p>「AI 爬虫覆盖率」是唯一一个<strong>低噪声、可日度观测、且因果链短</strong>的指标。它衡量的是第 1、2 层，而第 1、2 层是证据最强的那两层。它还能在引用出现之前就给出信号：如果 <code>OAI-SearchBot</code> 从来没抓过你的某个目录，那个目录永远不会被引用，这件事不需要等两个月的引用数据来确认。</p>
+ <p>更重要的是，当你做了第 1 层的修复之后，<em>这个指标是唯一能在一周内给出明确反馈的</em>。其他指标都要等到噪声被样本量压下去。</p>
+
+ <h4>后两个指标怎么做才不自欺</h4>
+ <p>固定提问集的设计决定了数据有没有用。几条要求：</p>
+ <ul>
+  <li><strong>提问集在实验前就冻结。</strong>事后增删问题，等于在挑好看的那些。这一条听起来显然，但在实践中最常被破坏——因为「这个问题问得不好」永远可以在事后找到理由。</li>
+  <li><strong>每个问题重复多次。</strong>至少 5 到 10 次，取引用比例而不是「有没有被引用」。单次结果的方差太大。</li>
+  <li><strong>要有对照组。</strong>这是整套测量里最难、也最关键的一步。可行的做法：把同类页面随机分成改动组和不动组，两组在同一时间窗里用同一套提问测。<em>没有对照组的 GEO 测量，测到的主要是时间趋势而不是你的工作。</em></li>
+  <li><strong>按引擎分开记。</strong>Google AI Overviews、AI Mode、ChatGPT、Perplexity、以及中文各家，索引来源不同，合并成一个「AI 可见性」分数会把相反的信号平均掉。</li>
+  <li><strong>记录答案内位置。</strong>被引在第一句和被引在末尾的脚注里，商业价值差很远。Princeton 那篇论文的指标就包含位置衰减 <a href="#r1">[1]</a>，这个思路值得借。</li>
+ </ul>
+
+ <h3>关于第三方 GEO 监测工具</h3>
+ <p>市面上有不少「AI 可见性」仪表盘。它们解决的是采样的工程问题（批量提问、解析引用、跨引擎汇总），这个价值是实的。但要清楚两件事：</p>
+ <p><strong>一、它们看到的不是真实用户界面。</strong>多数工具通过 API 加上强制联网（forced grounding）来模拟，而这和线上产品界面的行为不完全一样——有分析明确指出，那些「每次提问扇出多少条子查询」的计数都来自第三方读 API，不等于观测真实的 AI Mode <a href="#r6">[6]</a>。所以工具给的绝对数字不要当真，趋势和相对比较还可以用。</p>
+ <p><strong>二、它们给的综合分数要拆开看。</strong>一个把五个引擎、三个指标加权成一个数的「AI 可见性指数」，在你需要定位「断在第几层」的时候毫无用处。拆开成本文表 6 的那几列才可操作。</p>
+
+ <div class="key">
+  <span class="label">一个最小可行的测量方案</span>
+  <p>如果只能做一件事：<strong>在服务器日志里把 AI 爬虫分组，每周看一次覆盖率和频次。</strong>成本是一次配置，噪声最低，而且它直接对应证据最强的那两层。</p>
+  <p>如果能做三件事，再加上：<strong>一个 30 到 50 题的冻结提问集，每题重复 5 次，每月跑一次，按引擎分开记引用份额</strong>；以及<strong>Bing 收录与排名的月度快照</strong>。</p>
+  <p>这三件事做满，你对自己的 GEO 状况的了解会超过绝大多数买了仪表盘的团队——因为你知道每个数字对应管道的哪一层。</p>
+ </div>
+</section>
+
+<section id="s10">
+ <span class="h2num">PART 10</span>
+ <h2>流量数字该怎么读</h2>
+ <p class="dek">「AI 搜索杀死了点击」这件事方向是真的，但公开的数字从「可忽略」到「93%」都有人报。差别全在方法。</p>
+
+ <p>先把几个被引用最多的数字摊开，连同它们的来源性质：</p>
+ <div class="table-wrap">
+ <table>
+  <caption>表 7 · 关于 AI 搜索对点击影响的主要公开数字</caption>
+  <thead><tr><th>数字</th><th>来源与方法</th><th>怎么读</th></tr></thead>
+  <tbody>
+   <tr><td><strong>8% vs 15%</strong><br>有 AI 摘要时点传统结果的访问占比，对无摘要时</td><td>Pew 浏览面板，约 900 名成年人、68,879 次查询，2025 年 3 月 <a href="#r11">[11]</a></td><td>方法最可信的一项。但是<strong>关联而非因果</strong>：触发 AI 摘要的查询本身可能就是那些不需要点击的查询</td></tr>
+   <tr><td><strong>约 1%</strong><br>点击 AI 摘要内部链接的访问占比</td><td>同上 <a href="#r11">[11]</a></td><td>这个数更值得注意：<em>被引用带来的直接流量极小</em>。把 GEO 当流量渠道来做，预期会落空</td></tr>
+   <tr><td><strong>最多 −58%</strong><br>触发 AI Overviews 的关键词上第一名点击率的降幅</td><td>Ahrefs，30 万关键词，2025 年 12 月 <a href="#r11">[11]</a></td><td>工具商自有数据，方法未完全公开</td></tr>
+   <tr><td><strong>−61%</strong><br>有 AI Overview 的查询上自然点击率降幅</td><td>Seer Interactive，2025 <a href="#r11">[11]</a></td><td>同类性质。<strong>但见下一行</strong></td></tr>
+   <tr><td><strong>−41%</strong><br><em>没有</em> AI Overview 的查询上的点击率降幅</td><td>同一批 Seer 数据 <a href="#r11">[11]</a></td><td><strong>这是全表最重要的一行。</strong>无 AI 摘要的查询也掉了四成，说明把全部降幅归给 AI 摘要是错的</td></tr>
+   <tr><td><strong>68.01%</strong><br>美国 Google 搜索无点击结束的比例，2026 年 1–4 月</td><td>SparkToro 点击流分析 <a href="#r11">[11]</a></td><td>对比 2024 年的 60.45%。趋势清楚，但零点击里包含了「改了查询词」等多种情况</td></tr>
+  </tbody>
+ </table>
+ </div>
+
+ <div class="key">
+  <span class="label">那一行 −41% 为什么重要</span>
+  <p>同一批数据里，<em>没有</em> AI 摘要的查询点击率也下降了 41% <a href="#r11">[11]</a>。这说明在同一时期还有其他力量在压低自然点击——搜索结果页上的广告与功能模块扩张、用户行为变化、分流到其他平台。</p>
+  <p>如果你拿 −61% 去做决策（比如大幅削减内容投入），你把一个 −41% 的长期趋势和一个 −20% 的新增效应合并成了一个归因。<strong>这是一个会导致错误决策的读数。</strong></p>
+ </div>
+
+ <h3>所以这些数字该怎么用</h3>
+ <p><strong>答案是：基本不用。</strong>它们的作用只有一个——确认方向，让你愿意花时间在这件事上。不要用它们做任何定量决策，理由有三条：</p>
+ <ul>
+  <li><strong>行业平均对你无意义。</strong>降幅在不同查询类型上差别极大：信息型查询（「X 是什么」）受冲击最重，交易型和导航型查询受影响小得多。一个品牌词流量占大头的站，和一个长尾信息流量占大头的站，面对的是两个完全不同的世界。</li>
+  <li><strong>你自己的数据是免费的，而且更准。</strong>在 Search Console 里把查询按类型分组，看自己的曝光与点击的比值在过去十八个月的变化。这是一个关联数据，但它是<em>你的</em>关联数据。</li>
+  <li><strong>这些数字的来源大多是利益相关方。</strong>SEO 工具商和代理公司有动机让这个数字显得更大（制造紧迫感），平台方有动机让它显得更小。Pew 那一项是少数例外，而它自己说的是关联。</li>
+ </ul>
+
+ <h3>一个策略判断</h3>
+ <p>把第 9 节的「引用不带来点击」（Pew 的那个 1% <a href="#r11">[11]</a>）和这一节的降幅合起来看，能得到一个不太受欢迎但我认为正确的判断：</p>
+ <div class="notice">
+  <span class="label">GEO 不是流量渠道</span>
+  <p>如果你的商业模式<strong>完全依赖页面展示量</strong>（广告变现、以 PV 计费的媒体），GEO 不能救它——被引用带来的点击量级远低于失去的自然点击。真正的应对在商业模式一侧，不在优化技巧一侧。</p>
+  <p>如果你的商业模式<strong>依赖被认知与被推荐</strong>（SaaS、专业服务、高价商品、B2B），GEO 的价值反而可能高于它带来的流量：一次在「XX 领域有哪些靠谱的服务商」这类问题里被提名，相当于一次高质量的第三方背书。此时正确的指标是提及份额，不是会话数。</p>
+  <p>这两种情形对应完全不同的投入决策，而把它们混在「要不要做 GEO」这一个问题下讨论，是目前这个话题里最大的混乱来源。</p>
+ </div>
+</section>
+
+<section id="s11">
+ <span class="h2num">PART 11</span>
+ <h2>中文环境的特殊性</h2>
+ <p class="dek">前面所有实验都在英文语料上做的。中文环境里，决定性的变量不是算法，是平台边界。</p>
+
+ <p>先说一个必须交代的前提：<strong>这一节的证据等级整体低于前面各节。</strong>中文平台几乎没有一方的技术披露，关于「谁引用谁」的分析大多来自国内评测和 GEO 营销类文章，彼此的数据还互相矛盾。所以这一节给结构性判断，不给具体数字。</p>
+
+ <h3>第一个结构差异：联网搜索接口建在既有搜索之上</h3>
+ <p>这一点和英文世界一致，但对应关系不同。有分析指出，腾讯、阿里、百度的对外联网搜索接口分别建在搜狗、夸克和百度之上 <a href="#r10">[10]</a>。也就是说，<strong>你在哪个传统搜索引擎里有收录，决定了你在哪个 AI 助手里有机会</strong>——和第 4 节「先查 Bing 收录」是同一个诊断逻辑，只是换了一组引擎名。</p>
+ <p>一处值得注意的空白：有分析称官方文档未写明豆包搜索的索引来源，它与头条搜索的索引是否相同也未经确认 <a href="#r10">[10]</a>。<em>这类「来源不明」的坦白，比那些精确到百分比的「引用偏好分析」更可信。</em></p>
+
+ <h3>第二个结构差异：内容生态是封闭的</h3>
+ <p>这是中文环境和英文环境最大的分歧。英文世界里，各家引擎的候选集来自开放网络，差别主要在索引覆盖和排序；中文世界里，几家主要平台都有自建内容生态，而这些生态<strong>互相之间不开放抓取</strong>。</p>
+ <p>第三方分析给出的大致图景是：元宝的核心信源围绕腾讯生态（微信公众号、视频号、腾讯新闻、搜狗百科），生态外的内容较难进入；豆包偏向抖音与今日头条；文心首选百家号；而 DeepSeek 和 Kimi 没有自建内容生态，门户站（搜狐、网易等）占了较大引用份额 <a href="#r10">[10]</a>。</p>
+ <div class="notice">
+  <span class="label">这些具体分配不要当数据用</span>
+  <p>这类结论来自评测与营销类文章，<strong>没有一方验证</strong>，不同来源的口径和数字还对不上（比如同一时期的月活数据，一篇给豆包 2.26 亿，另一篇给 3.82 亿 <a href="#r10">[10]</a>）。<span class="ev ev-c">C 级</span></p>
+  <p>可以当作<em>方向</em>：「各家优先引用自家生态」这个结构性判断是稳的，因为它有明确的机制解释（自家内容抓得全、授权清楚、延迟低）。具体比例不稳。</p>
+ </div>
+
+ <h3>这改变了什么</h3>
+ <p>一个很硬的推论：<strong>微信生态的内容在多数情况下无法被外部搜索引擎抓取</strong> <a href="#r10">[10]</a>。把这件事和上一段合起来：</p>
+ <div class="key">
+  <span class="label">中文 GEO 的第一决策不是优化，是选址</span>
+  <p>在英文世界里，「内容放在自己站上」几乎总是对的——开放网络的索引会覆盖它。在中文世界里，<em>同一篇内容放在自己的站上、放在公众号里、放在头条号里，可触达的 AI 引擎是三个不重叠的集合</em>。</p>
+  <p>所以中文 GEO 的工作顺序是反过来的：<strong>先确定目标引擎 → 再确定内容要落在哪个生态 → 最后才谈怎么写。</strong>第 8 节那五层操作依然成立，但它们之上多了一层「选址」，而选址的杠杆大于其下所有各层。</p>
+ </div>
+ <p>这也意味着一个在英文世界不存在的权衡：在封闭生态里发内容，换来的是那个生态内的可见性，代价是放弃了开放网络的索引（公众号文章在 Google 和 Bing 里基本不可见）。<em>这是一个要明确做的取舍，不是一个可以两头都占的事。</em>实践中常见的折中是「同一内容两处发布，自己站上保留可被开放索引的全文版本」，但这又要处理重复内容的问题——这个问题在中文环境里没有干净的解。</p>
+
+ <h3>第三个差异：时间标记的作用可能更强</h3>
+ <p>有分析称 Kimi 在回答时效性问题时会附带原始链接和发布时间戳，因此内容的时间标记和来源标注会影响被引用概率 <a href="#r10">[10]</a>。这和第 6 节的 B 级第七条方向一致，但在中文平台上可能权重更高——因为中文内容生态里时间信息的噪声更大（大量无日期的转载、聚合、洗稿），一个清晰可信的时间标记的区分度因此更高。<span class="ev ev-c">C 级，机制推断</span></p>
+
+ <h3>一个给中文从业者的提醒</h3>
+ <p>目前中文的 GEO 内容市场比英文的更粗糙：英文世界至少有几篇同行评议的基准论文在约束叙事，中文市场里几乎没有。于是出现了一个具体风险——<strong>第 6 节那些已被否证的做法，在中文市场里仍被当作主流推荐在卖</strong>，包括 llms.txt 和「加统计数据」。</p>
+ <p>判别方法很朴素，而且不需要你懂技术：<em>看一份 GEO 方案里有几条是可执行的、有几条是态度。</em>「要建立实体权威」是态度，「在 Bing Webmaster Tools 里确认这 200 个页面的收录状态」是可执行的。一份方案里可执行条目的密度，基本等于它的含金量。</p>
+</section>
+
+<section id="s12">
+ <span class="h2num">PART 12</span>
+ <h2>三年期的判断与风险</h2>
+ <p class="dek">把前面的证据推到未来，有三条我认为比较稳的判断，和三条真正的不确定。</p>
+
+ <h3>三条比较稳的判断</h3>
+
+ <h4>一、检索层的杠杆不会消失，但会变得更难看见</h4>
+ <p>只要生成式回答依赖 RAG，就必然有一个检索环节，而检索环节必然有排序。这个结构不会变。<strong>变的是你能不能观测它。</strong>扇出已经让「你在为哪些查询竞争」变得不可见；下一步的 agent 型检索（模型自己决定搜什么、搜几轮、要不要追问）会让它更不可见。</p>
+ <p>实践含义：<em>可观测性本身会变成稀缺资源。</em>今天在服务器日志里建爬虫分组的成本是一次配置，三年后这类一手读数的相对价值会更高——因为第三方工具看到的东西会越来越偏离真实界面。</p>
+
+ <h4>二、「技巧」这条路会继续贬值</h4>
+ <p>拥塞与零和的性质 <a href="#r2">[2]</a> 不是某一代模型的特性，是竞争结构的特性。任何可以被写成清单的内容改写技巧，一旦流传就会被稀释；同时各家引擎也在主动对抗操纵（这正是 GEO-Bench 那类「排名操纵」研究关心的问题 <a href="#r3">[3]</a>）。</p>
+ <p>这条判断有一个让人安心的推论：<strong>三年后的 GEO 大概会和今天的 SEO 很像——技术卫生 + 真正的内容质量占绝大部分，技巧占很小一部分。</strong>那些今天被当作「新范式」在卖的东西，多数会在两年内消失。</p>
+
+ <h4>三、测量会先于优化成熟</h4>
+ <p>现在这个领域最大的瓶颈不是不知道怎么优化，是<strong>不知道怎么判断优化有没有用</strong>。LIVE-GEO 那类「离线收益能否在真实网络中存活」的研究 <a href="#r3">[3]</a>，以及跨引擎品牌可见性测量的工作，正是在补这一块。测量方法成熟之后，第 6 节那张证据表会被大幅重写——很可能还有更多今天的 B 级条目掉到否证区。</p>
+
+ <h3>三条真正的不确定</h3>
+ <ul>
+  <li><strong>引擎会不会主动给出可见性接口。</strong>Google 的 Search Console 至今没有提供完整的 AI Overviews 引用数据，Bing Webmaster Tools 给了一部分 <a href="#r9">[9]</a>。如果主要引擎都开放引用级数据，整个 GEO 行业的形态会变——从猜测驱动变成数据驱动。这件事取决于商业与监管，不取决于技术。</li>
+  <li><strong>内容授权会不会取代抓取。</strong>如果引擎越来越多地通过付费授权而不是抓取来获取内容，那么「怎么被引用」这个问题的答案会从技术问题变成商务问题。这个方向已经有迹象（多家媒体与模型公司的授权协议），但覆盖面还远不足以改变结构。</li>
+  <li><strong>agent 型检索会怎么改变规则。</strong>Google 把注意力指向 WebMCP 而不是 llms.txt <a href="#r4">[4]</a>，这个取向值得注意：如果未来是 agent 调用结构化接口而不是读网页，那么「网页内容优化」的整个范式都要换，优化对象从「段落」变成「接口」。这是三条里最可能发生根本变化的一条，也是最早的信号已经出现的一条。</li>
+ </ul>
+
+ <div class="key">
+  <span class="label">如果要给一个三年期的资源分配建议</span>
+  <p><strong>把 GEO 当作传统 SEO 的一个附加约束，不要当作一个独立项目。</strong>理由是证据：唯一有数量级证据支持的杠杆落在检索层，而那一层已经有成熟方法论和成熟团队。</p>
+  <p>具体地：第 1 层（可抓取性）一次性投入，当作基础设施；第 2 层并入现有 SEO 工作，增加「Bing 收录」和「子话题覆盖」两个检查项；第 3 层写进内容规范，不额外立项；第 9 节的三件测量事做满。<em>不要设立一个独立的 GEO 预算——独立预算会制造出证明自己存在价值的压力，而那个压力的最常见输出形式是去做那些看起来新、实际上已被否证的事。</em></p>
+ </div>
+</section>
+
+<section id="s13">
+ <span class="h2num">PART 13</span>
+ <h2>核查清单与术语表</h2>
+ <p class="dek">这一节是给执行用的。清单可以直接当工单，术语表用来识别对方在说哪一层。</p>
+
+ <h3>一次性排障清单（按顺序做，任一项不通就先停在那里）</h3>
+ <div class="check">
+  <div><div class="mk">01</div><div><b>用 AI 爬虫的 UA 实际请求自己的首页与三个典型内容页</b><p>看返回码与返回体。不要只看配置文件。<strong>这一项不通，后面全部作废。</strong></p></div></div>
+  <div><div class="mk">02</div><div><b>逐行读 robots.txt，确认每条针对 AI UA 的规则都是现在仍然想要的</b><p>特别找两年前加的、现在没人记得的 <code>Disallow</code>。</p></div></div>
+  <div><div class="mk">03</div><div><b>在 CDN/WAF 面板里找 bot 防护规则，确认这些 UA 不在限流或拦截名单里</b><p>这一项和上一项是两个不同的系统，要分别查。</p></div></div>
+  <div><div class="mk">04</div><div><b><code>curl</code> 取一个核心页面，在源码里搜你的关键结论句</b><p>搜不到 = 内容依赖客户端渲染 = 部分爬虫拿不到。</p></div></div>
+  <div><div class="mk">05</div><div><b>在 Bing Webmaster Tools 里确认核心页面的收录，记录基线排名</b><p>顺便看引用计数与「AI 检索使用的关键短语」抽样。</p></div></div>
+  <div><div class="mk">06</div><div><b>在服务器日志里为 AI 爬虫建分组，建立每周覆盖率与频次读数</b><p>这是你唯一的低噪声指标，也是第 1、2 层的直接反馈。</p></div></div>
+  <div><div class="mk">07</div><div><b>取三个核心主题，各写十条子问句，逐条检查有没有一段话能单独回答</b><p>空着的格子就是内容计划。这一步同时在做第 1 层（扇出覆盖）和第 3 层（段落自足）的诊断。</p></div></div>
+  <div><div class="mk">08</div><div><b>冻结一套 30–50 题的提问集，每题重复 5 次，按引擎分开记引用份额</b><p>在做任何内容改动<strong>之前</strong>先跑一次，这是你的基线。没有基线的后续测量没有意义。</p></div></div>
+  <div><div class="mk">09</div><div><b>划出对照组</b><p>同类页面随机分成改动组和不动组。这一步会让人不舒服（意味着一部分页面故意不优化），但它是你区分「自己的工作」和「时间趋势」的唯一办法。</p></div></div>
+  <div><div class="mk">10</div><div><b>检查现有 GEO 方案里有没有第 6 节的否证项</b><p>llms.txt、为 GEO 加统计数字和引语、关键词堆砌。有就删掉，把时间还给第 2 层。</p></div></div>
+ </div>
+
+ <h3>术语表</h3>
+ <dl>
+  <dt>SEO<span>Search Engine Optimization</span></dt>
+  <dd>搜索引擎优化。目标是在有序结果列表里拿到更高位置，从而获得点击。产出可测、反馈闭环完整。</dd>
+
+  <dt>GEO<span>Generative Engine Optimization</span></dt>
+  <dd>生成式引擎优化。目标是让内容被生成式回答引用或提名。这个词来自 Aggarwal 等人 2024 年的论文 <a href="#r1">[1]</a>。</dd>
+
+  <dt>AEO<span>Answer Engine Optimization</span></dt>
+  <dd>答案引擎优化。常和 GEO 混用。要用的话，可以把 AEO 理解为侧重「被直接回答采用」，GEO 侧重「被生成内容引用」，但实践中两者的操作重叠度超过九成，<em>区分它们的主要是服务商而不是机制</em>。</dd>
+
+  <dt>RAG<span>Retrieval-Augmented Generation</span></dt>
+  <dd>检索增强生成。先检索相关文档，再让模型基于这些文档生成答案。这是带联网的 AI 回答的主流架构，也是 GEO 一切着力点的来源——<strong>你的内容是在回答那一刻被取进上下文的，不是在训练时被记住的。</strong></dd>
+
+  <dt>查询扇出<span>Query Fan-Out</span></dt>
+  <dd>把一个用户提问拆成多个子查询并行检索，再合并结果。Google 用这个词描述 AI Mode 的机制 <a href="#r6">[6]</a>。它的后果是：<em>你竞争的是系统替用户拆出来的那些句子，不是用户打出来的那句。</em></dd>
+
+  <dt>分块<span>Chunking</span></dt>
+  <dd>把文档切成若干可独立检索的片段。GEO 的优化单位是块，不是页面。各家的切法都不公开，你也看不到某次引用取走了哪一块。</dd>
+
+  <dt>重排<span>Reranking</span></dt>
+  <dd>对检索返回的候选用更贵的模型重新打分并截断。内部评分维度无一家公布；有实验支持的是相关性与位置占主导 <a href="#r3">[3]</a>。</dd>
+
+  <dt>位置偏置<span>Position Bias</span></dt>
+  <dd>文档在模型上下文中的先后位置会影响它被采用的概率。C-SEO Bench 发现这个效应具有主导性，常压过内容修改带来的差异 <a href="#r2">[2]</a>。</dd>
+
+  <dt>引用份额<span>Citation Share</span></dt>
+  <dd>在一组固定提问中，自己的域名被引用的问题占比。GEO 的主指标之一，但噪声高，必须多次重复采样。</dd>
+
+  <dt>提及份额<span>Share of Voice / Mention Share</span></dt>
+  <dd>答案正文里提到你的品牌或产品的问题占比，不要求带链接。对不依赖点击的商业模式，这个指标比引用份额更贴近价值。</dd>
+
+  <dt>采纳率<span>Adoption Rate</span></dt>
+  <dd>C-SEO Bench 引入的变量：同一竞争集合里做了同样优化的文档比例。随采纳率上升，整体收益递减 <a href="#r2">[2]</a>。<strong>这是解释「为什么公开的技巧没用」的那个概念。</strong></dd>
+
+  <dt>llms.txt</dt>
+  <dd>一个被提议放在站点根目录、供 LLM 读取的摘要文件。Google 明确表示不支持且无计划；Ahrefs 对 13.7 万站点的统计称 97% 的该文件一个月内零请求 <a href="#r4">[4]</a>。<span class="ev ev-x">已否证</span></dd>
+
+  <dt>WebMCP</dt>
+  <dd>让网站向 AI agent 暴露结构化能力的方向。Google 在谈 llms.txt 时把优先级指向了它 <a href="#r4">[4]</a>。<em>如果未来是 agent 调接口而不是读网页，优化对象会从段落变成接口</em>——这是第 12 节里最可能发生根本变化的那一条。</dd>
+
+  <dt>强制联网<span>Forced Grounding</span></dt>
+  <dd>通过 API 参数强制模型执行检索。第三方监测工具普遍用它来模拟 AI 搜索，但它的行为和线上产品界面不完全一致 <a href="#r6">[6]</a>——这是那些工具的绝对数字不可直接采信的原因。</dd>
+ </dl>
+</section>
+
+<section id="s14">
+ <span class="h2num">PART 14</span>
+ <h2>参考文献（分级）</h2>
+ <p class="dek">按来源性质分三组。这个分组本身就是本文的一部分结论：这个领域里一手证据很少，二手转引很多。</p>
+
+ <div class="refs">
+  <h4>一组 · 同行评议或经过原文核对的研究</h4>
+  <ol>
+   <li id="r1"><b>Aggarwal, P. 等（2024）。GEO: Generative Engine Optimization.</b> KDD 2024。提出 GEO 一词，建立 GEO-bench（约一万条查询），测试九种方法，指标为「位置调整词数」与「主观印象」（GPT-3.5 评分，七个子维度）。报告可见性最多提升 40%（早期版本 37%），该数字为特定方法在特定领域的上界而非平均效应。关键词堆砌表现最差。<br><a href="https://arxiv.org/abs/2311.09735" rel="noopener noreferrer" target="_blank">arxiv.org/abs/2311.09735</a> · <a href="https://dl.acm.org/doi/10.1145/3637528.3671900" rel="noopener noreferrer" target="_blank">ACM 版本</a></li>
+
+   <li id="r2"><b>C-SEO Bench: Does Conversational SEO Work?</b> NeurIPS Datasets &amp; Benchmarks 2025（v3，2025 年 10 月修订）。<strong>本文引用最多的来源，已对原文做逐节核对。</strong>10 种白帽方法 × 6 领域 × 4 模型，1,921 条查询、16,360 份文档，指标为引用位次改进。核心结论：54 个案例中仅 3 个显著；问答任务无一有效；Statistics 在 24 个设置中 19 个显著为负；检索初始排序起主导作用；随采纳率上升收益递减，呈拥塞零和性质。<br><em>核对说明：</em>正文「54 个案例」与表 3/表 4 的 10×6=60 格无法对齐，论文未解释；另有迹象显示 o3 在视频游戏领域亦有显著结果，与「仅 3 个」存在张力。第 6.3、6.4 节与局限部分本文未能逐字核对，系经摘要获得。<br><a href="https://arxiv.org/abs/2506.11097" rel="noopener noreferrer" target="_blank">arxiv.org/abs/2506.11097</a></li>
+
+   <li id="r3"><b>2026 年的后续研究群（标题与结论经检索确认，未逐篇核对原文）。</b>包括：《Optimizing Visibility in Generative Engines: A Critical Survey of Generative Engine Optimization (2023–2026)》——将查询—文档相关性与上下文位置评为主要决定因素、置信度高，并指出通用启发法迁移性差；《LIVE-GEO》——检验 GEO 收益能否在真实网络环境存活；《GEO-Bench: Benchmarking Ranking Manipulation》；《Generative Engine Optimization at Scale》——跨引擎品牌可见性测量。<br><a href="https://arxiv.org/abs/2607.14035" rel="noopener noreferrer" target="_blank">综述</a> · <a href="https://arxiv.org/abs/2611.01126" rel="noopener noreferrer" target="_blank">LIVE-GEO</a> · <a href="https://arxiv.org/abs/2605.29107" rel="noopener noreferrer" target="_blank">GEO-Bench</a></li>
+  </ol>
+
+  <h4>二组 · 平台一方声明（分量重，但范围窄）</h4>
+  <ol start="4">
+   <li id="r4"><b>Google 关于 llms.txt 的表态。</b>Gary Illyes（Search Central Live）：Google 不支持 llms.txt，无计划支持。John Mueller：Google 不使用 <code>llms.txt</code> 或 <code>llms-author.txt</code>，且不知有任何其他爬虫或 LLM 确认使用；称其「纯属推测」，并比作当年的 keywords meta 标签，同时把优先级指向 WebMCP。Chrome Lighthouse 文档中的 llms.txt 检查标记的是配置损坏，非合规门槛。配套流量数据：Ahrefs 对 13.7 万站点统计称 97% 的该文件一个月内零请求。<br><a href="https://www.searchenginejournal.com/google-says-llms-txt-is-purely-speculative-for-now/577576/" rel="noopener noreferrer" target="_blank">Search Engine Journal</a> · <a href="https://www.seroundtable.com/google-does-not-endorse-llms-txt-40789.html" rel="noopener noreferrer" target="_blank">Search Engine Roundtable</a> · <a href="https://patrickstox.com/ai-search/optimization/llms-txt/" rel="noopener noreferrer" target="_blank">Patrick Stox（流量数据汇总）</a></li>
+
+   <li id="r5"><b>结构化数据与 AI 搜索。</b>Google 于 2026 年 5 月 15 日发布首份生成式 AI 搜索指南，明确说明 AI Overviews 与 AI Mode 不需要特殊 schema。对照实验：Ahrefs（2026 年 5 月）约 1,885 个新增 JSON-LD 页面对约 4,000 个对照页面，AI Mode 与 ChatGPT 的引用变化落在噪声内，AI Overviews 略有下降。相关性研究（SISTRIX）方向相反但为相关非因果。关于分块参数的具体数值（「2–3 句」「120 词」）无一手来源。<br><a href="https://surfer.ai/blog/schema-for-ai-search/" rel="noopener noreferrer" target="_blank">Ahrefs 实验的二手汇总</a> · <a href="https://authoritytech.io/curated/schema-markup-ai-citations-ahrefs-study-2026" rel="noopener noreferrer" target="_blank">同一实验的另一份汇总</a></li>
+
+   <li id="r6"><b>Google AI Mode 与查询扇出。</b>AI Mode 使用查询扇出技术，围绕子话题并行发起多次搜索并合并结果；AI Overviews 按设计基于 Google 已检索并排序的结果合成。注意：Google 从未公布扇出的广度，第三方的每次提问子查询计数均来自读取 Gemini API 并强制联网，不等于观测真实 AI Mode。<br><a href="https://en.wikipedia.org/wiki/AI_Mode" rel="noopener noreferrer" target="_blank">AI Mode（概述）</a> · <a href="https://www.wislr.com/articles/gemini-vs-ai-overviews-vs-ai-mode/" rel="noopener noreferrer" target="_blank">三个界面的机制对比</a></li>
+  </ol>
+
+  <h4>三组 · 第三方观测与行业数据（方向可用，幅度不可复现）</h4>
+  <p>以下各项多为工具商或代理机构的自有数据，方法学未完全公开，部分来源有商业利益。本文对它们的处理一律是「取方向、不取幅度」。</p>
+  <ol start="7">
+   <li id="r7"><b>扇出覆盖与引用率。</b>Surfer 对一万个关键词的分析：同时在主查询与扇出子查询下有排名的页面，被 AI Overviews 引用的概率高出 161%。Ahrefs：仅 38% 的 AI Overviews 引用来自该查询的自然前十名（早期测量约为 76%）。<br><a href="https://surfer.ai/blog/query-fan-out/" rel="noopener noreferrer" target="_blank">Surfer</a></li>
+
+   <li id="r8"><b>ChatGPT 的检索栈。</b>OpenAI 文档：ChatGPT 搜索使用第三方搜索提供方，向 Bing 发送去标识化查询，并以 <code>OAI-SearchBot</code> 抓取页面。Seer Interactive：约 87% 的 ChatGPT 引用对得上 Bing 同查询的自然结果，对 Google 为 56%。另有分析称占据 Bing 前三与实际被引用的吻合率仅约 7%。重排器的内部评分维度（相关性、可取用性、可靠性等）均为推断，无一家公布。<br><a href="https://lemniscategrowth.com/blogs/how-chatgpt-search-works.html" rel="noopener noreferrer" target="_blank">机制汇总</a> · <a href="https://www.artiql.io/articles/how-to-get-cited-by-chatgpt-bing-index" rel="noopener noreferrer" target="_blank">Bing 索引关系</a></li>
+
+   <li id="r9"><b>引用单位与可观测窗口。</b>Claude 的 web search 工具在返回引用时给出所引用文本最多 150 个字符。Bing Webmaster Tools 提供引用计数，以及「AI 在检索内容时使用的关键短语」的抽样。<br><a href="https://patrickstox.com/ai-search/how-search-works/chunking/" rel="noopener noreferrer" target="_blank">分块与引用单位汇总</a></li>
+
+   <li id="r10"><b>中文平台的信源结构。</b><strong>本组证据等级最低，无任何一方验证，不同来源数据互相矛盾。</strong>要点：腾讯、阿里、百度的对外联网搜索接口分别建在搜狗、夸克、百度之上；豆包搜索的索引来源官方未披露；元宝信源集中于腾讯生态，生态外内容较难进入；豆包偏抖音与今日头条，文心首选百家号，DeepSeek 与 Kimi 无自建生态、门户站占比较大；微信生态内容多数情况下无法被外部搜索引擎抓取；Kimi 回答时效性问题会附原始链接与发布时间戳。月活数据各来源口径不一（同期豆包有 2.26 亿与 3.82 亿两种说法）。<br><a href="https://cloud.tencent.com/developer/article/2781812" rel="noopener noreferrer" target="_blank">按股权分组的联网来源分析</a> · <a href="https://www.fuyuan7.com/blog/ai-search-citation-sources-guide" rel="noopener noreferrer" target="_blank">各家引用来源梳理</a></li>
+
+   <li id="r11"><b>点击与零点击数据。</b>Pew 浏览面板（约 900 名成年人、68,879 次查询，2025 年 3 月）：有 AI 摘要时 8% 的访问点击了传统结果，无摘要时为 15%；点击 AI 摘要内部链接的约占 1%。该结果为关联而非因果。Ahrefs（30 万关键词，2025 年 12 月）：触发 AI Overviews 的关键词上第一名点击率降幅最多 58%。Seer Interactive（2025）：有 AI Overview 的查询自然点击率降 61%，<strong>而无 AI Overview 的查询同期降 41%</strong>。SparkToro 点击流：2026 年 1–4 月美国 Google 搜索 68.01% 无点击结束，2024 年为 60.45%。各研究的降幅跨度约在 15% 到 65% 之间。<br><a href="https://contently.com/2026/04/27/ai-overview-traffic-impact/" rel="noopener noreferrer" target="_blank">Pew 数据汇总</a> · <a href="https://prolinkage.com/insights/ai-overviews-zero-click-b2b-data/" rel="noopener noreferrer" target="_blank">SparkToro 与 Seer 对照</a></li>
+  </ol>
+
+  <h4>关于本文的方法与边界</h4>
+  <p>本文的一手核对工作只覆盖了参考文献第 1、2 条（其中第 2 条的 6.3 节之后未能逐字核对）。第 3 条的四篇论文只确认了标题与主要结论，未逐篇读完。第 4 至 6 条为平台声明，经多个二手报道交叉确认，但未取得平台原始页面的逐字引文。第 7 至 11 条全部为二手汇总。</p>
+  <p>本文所有<strong>操作建议的排序</strong>依据的是参考文献第 1、2、3 条——也就是证据最强的那三条。第 7 至 11 条只用于描述现象和提供方向，没有任何一条操作建议是单独建立在第三组来源之上的。</p>
+  <p>最后一条边界，也是最重要的一条：<em>所有被引用的实验都在英文语料上完成。</em>方向大概可以迁移到中文环境，幅度不能，平台结构（第 11 节）更不能。如果你在中文环境里工作，第 9 节那套自测方法的价值高于本文的任何一条结论。</p>
+ </div>
+</section>
+</main>
+</div>
+<footer><span>单文件静态 HTML · 正文可离线阅读 · 支持浏览器打印</span><span>整理于 2026-12-09</span></footer>
+</article>
+</body>
+</html>
