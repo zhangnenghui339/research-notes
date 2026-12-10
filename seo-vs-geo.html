@@ -198,7 +198,14 @@ footer{padding:22px 64px;border-top:1px solid var(--line);font-size:12.5px;color
 body>.research-collection{max-width:1180px;margin:42px auto -22px;border-radius:4px}
 @media(max-width:650px){body>.research-collection{margin:0;border-radius:0;border-left:0;border-right:0}}
 </style>
-<style>.research-collection{padding:16px 24px;margin:16px auto;max-width:1100px;border:1px solid #dce4db;border-radius:8px;background:var(--paper,#fffefb);color:var(--ink,#203b35);font:14px/1.7 system-ui,sans-serif}.research-collection strong{display:block;margin-bottom:6px}.research-links{display:flex;gap:8px 20px;flex-wrap:wrap}.research-links a{color:var(--teal,#176b58)}@media print{.research-collection{display:none}}</style></head>
+<style>.research-collection{padding:16px 24px;margin:16px auto;max-width:1100px;border:1px solid #dce4db;border-radius:8px;background:var(--paper,#fffefb);color:var(--ink,#203b35);font:14px/1.7 system-ui,sans-serif}.research-collection strong{display:block;margin-bottom:6px}.research-links{display:flex;gap:8px 20px;flex-wrap:wrap}.research-links a{color:var(--teal,#176b58)}@media print{.research-collection{display:none}}</style><style id="viz-enhancement">
+/* Visual reading layer — 2026-12-10 */
+.viz{margin:24px 0 32px;padding:clamp(14px,3vw,24px);border:1px solid #d7e3dc;border-radius:12px;background:#f8faf7;font-size:14px;line-height:1.65;break-inside:avoid;min-width:0}
+.viz *{box-sizing:border-box}.viz .v-head{font-size:17px;font-weight:750;color:#174d46;line-height:1.45;margin:0 0 14px;display:block}.viz .v-note{font-size:12px;color:#60717d;margin:14px 0 0;line-height:1.7}.viz .v-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.viz .v-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.viz .v-grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}.viz .v-box{border:1px solid #dce4df;background:#fffefa;border-radius:8px;padding:13px;min-width:0}.viz .v-box b{display:block;color:#234d47;margin-bottom:5px;line-height:1.45}.viz .v-box small{display:block;color:#60717d;line-height:1.55;font-size:12px}.viz .v-num{display:block;font:600 29px/1.2 Georgia,serif;color:#176b58;margin-bottom:7px;font-variant-numeric:tabular-nums}.viz .v-tag{font-size:11px;letter-spacing:.06em;color:#60717d;font-weight:700;display:block;margin-bottom:5px}.viz .v-a{border-left:4px solid #287d6d}.viz .v-b{border-left:4px solid #638ba4}.viz .v-c{border-left:4px solid #bc9348}.viz .v-x{border-left:4px solid #b56550}.viz .v-arrow{text-align:center;color:#64877b;font-size:20px;line-height:1.15;margin:6px 0}.viz .v-center{text-align:center}.viz .v-ladder{display:grid;gap:6px}.viz .v-step{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:center;padding:10px 12px;border-radius:7px;background:#fffefa;border:1px solid #dce4df}.viz .v-step .v-index{display:grid;place-items:center;width:30px;height:30px;border-radius:6px;background:#e2eee7;color:#176b58;font-weight:750}.viz .v-step b{color:#244a43}.viz .v-step small{display:block;color:#60717d}.viz .v-chart{display:grid;gap:10px;margin:12px 0}.viz .v-bar-row{display:grid;grid-template-columns:minmax(88px,135px) minmax(55px,1fr) 58px;gap:9px;align-items:center;font-size:13px}.viz .v-track{height:15px;border-radius:3px;background:#e7ece7;overflow:hidden}.viz .v-fill{height:100%;border-radius:3px;background:#327e6c}.viz .v-fill.alt{background:#7b9db1}.viz .v-fill.warn{background:#b96d55}.viz .v-fill.gold{background:#c3a05b}.viz .v-val{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:#29443e}.viz .v-stack{display:flex;overflow:hidden;border-radius:6px;height:40px;margin:15px 0 12px}.viz .v-stack span{display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;font-weight:700;min-width:0}.viz .v-stack span:nth-child(1){background:#327e6c}.viz .v-stack span:nth-child(2){background:#728385}.viz .v-stack span:nth-child(3){background:#b96d55}.viz .v-legend{display:flex;flex-wrap:wrap;gap:7px 16px;font-size:12px}.viz .v-legend span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--dot);margin-right:5px}.viz .v-matrix{display:grid;gap:6px}.viz .v-matrix-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.viz .v-matrix-row>*{padding:9px;background:white;border:1px solid #e0e8e0;border-radius:5px;overflow-wrap:anywhere}.viz .v-matrix-row.header>*{background:#e6eee8;font-weight:700;color:#174d46}.viz .v-rank{display:grid;grid-template-columns:28px 1fr;gap:5px;align-items:center;margin:4px 0}.viz .v-rank span{color:#7a8b86;text-align:center}.viz .v-rank b{background:#e9efeb;border-radius:4px;height:22px;margin:0}.viz .v-rank.hit b{background:#327e6c;color:#fff;height:auto;padding:4px 9px}.viz .v-chunk{border:1px dashed #9bb3a8;background:#fffefa;border-radius:6px;padding:9px;margin:5px 0}.viz .v-chunk.hit{border:2px solid #327e6c;background:#e7f0e9}.viz .v-checks{display:grid;gap:7px}.viz .v-checks label{display:flex;align-items:flex-start;gap:10px;background:white;border:1px solid #dce4df;border-radius:6px;padding:9px;cursor:pointer}.viz .v-checks input{accent-color:#176b58;margin-top:4px;width:17px;height:17px;flex-shrink:0}.viz .v-checks label:has(input:checked){background:#e7f0e9}.viz .v-progress{height:10px;background:#e0e8e2;border-radius:5px;overflow:hidden;margin:10px 0}.viz .v-progress span{display:block;background:#327e6c;width:0;height:100%;transition:width .2s}.viz button{background:white;color:#176b58;border:1px solid #c8d9cf;border-radius:5px;padding:6px 12px;cursor:pointer;font:inherit}.viz a{color:#176b58}.viz .v-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.viz .v-controls input[type=number]{max-width:95px;border:1px solid #bccfc3;border-radius:5px;padding:5px;font:inherit;background:white;color:#203b35}.viz-overview{margin-top:24px}.viz .v-links{display:flex;flex-wrap:wrap;gap:8px}.viz .v-links a{border:1px solid #dce4df;border-radius:6px;background:#fffefa;padding:6px 10px;font-size:12px;text-decoration:none}.viz .v-highlight{background:#e6f0e8;color:#174d46}.viz .v-muted{background:#f4f5f1;color:#60717d}.viz .v-warn{background:#f7ede7;color:#8d4e3d}
+@media(max-width:650px){.viz .v-grid.three,.viz .v-grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}.viz .v-bar-row{grid-template-columns:minmax(75px,100px) minmax(35px,1fr) 48px;gap:6px;font-size:12px}.viz .v-box{padding:10px}.viz .v-num{font-size:24px}.viz .v-matrix-row>*{padding:6px;font-size:12px}}
+@media(max-width:360px){.viz .v-grid{grid-template-columns:1fr!important}.viz .v-stack span{font-size:10px}}
+@media print{.viz{background:white;border:1px solid #cdd8d0;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}.viz button{display:none}.viz .v-grid{gap:6px}.viz .v-box{padding:8px}}
+</style></head>
 <body><div class="research-collection" role="navigation" aria-label="研究笔记文章目录"><strong>研究笔记 · 文章目录</strong><div class="research-links"><a href="./">← 返回首页</a><a href="./?category=business">商业与事业</a><a href="./seo-vs-geo.html" aria-current="page">SEO 与 GEO：机制、证据与操作顺序</a></div></div>
 <article class="page">
 <header class="masthead">
@@ -235,6 +242,7 @@ body>.research-collection{max-width:1180px;margin:42px auto -22px;border-radius:
  <span class="h2num">PART 01</span>
  <h2>先说清楚：为什么这篇要分级</h2>
  <p class="dek">GEO 这个领域的信息密度极高，证据密度接近于零。分级不是谨慎，是必要的工具。</p>
+<figure class="viz" aria-label="阅读地图｜先看证据，再决定预算"><figcaption class="v-head">阅读地图｜先看证据，再决定预算</figcaption><div class="v-grid "><div class="v-box v-a"><b>A · 设计前提</b><small>实验或平台明确声明</small></div><div class="v-box v-b"><b>B · 工作假设</b><small>多来源观测与机制推断，需自测</small></div><div class="v-box v-c"><b>C · 低成本尝试</b><small>单一来源或较弱推断</small></div><div class="v-box v-x"><b>负面证据 · 谨慎投入</b><small>特定研究或平台中无效/有害</small></div></div><div class="v-links" style="margin-top:12px"><a href="#s3">理解六层机制</a><a href="#s6">看证据图</a><a href="#s8">执行顺序</a><a href="#s9">测量方法</a><a href="#s13">排障工单</a></div><p class="v-note">沿用原文证据框架；负面结果应限于对应实验与平台，不代表所有环境均无效。</p></figure>
 
  <p>如果你搜索过「GEO 怎么做」，大概见过这样的句子：「AI 更看重实体权威度（5/5），而传统 SEO 更看重外链（5/5）」。这类权重表在各家服务商的博客里反复出现，数字还彼此一致。</p>
 
@@ -259,6 +267,7 @@ body>.research-collection{max-width:1180px;margin:42px auto -22px;border-radius:
  <span class="h2num">PART 02</span>
  <h2>两种目标函数：排位 vs 入选</h2>
  <p class="dek">SEO 和 GEO 的第一个差别不在技术栈，在被优化的那个数学量。</p>
+<figure class="viz" aria-label="目标函数示意｜排名变化与入选事件"><figcaption class="v-head">目标函数示意｜排名变化与入选事件</figcaption><div class="v-grid "><div class="v-box"><b>SEO：结果列表</b><div class="v-rank "><span>1</span><b></b></div><div class="v-rank "><span>2</span><b></b></div><div class="v-rank "><span>3</span><b></b></div><div class="v-rank "><span>4</span><b></b></div><div class="v-rank hit"><span>5</span><b>目标页面（原第 8）</b></div><div class="v-rank "><span>6</span><b></b></div><div class="v-rank "><span>7</span><b></b></div><div class="v-rank "><span>8</span><b></b></div><small>第 8 → 第 5，排名可连续追踪</small></div><div class="v-box"><b>GEO：合成答案</b><div class="v-chunk">来源 A · 回答价格</div><div class="v-chunk hit">目标页面 · 回答续航 [1]</div><div class="v-chunk">来源 C · 回答维保</div><div class="v-chunk">来源 D · 回答路权</div><small>本次入选；下次可能不入选</small></div></div><p class="v-note">概念示例，不代表真实排名、引用数量或概率。</p></figure>
 
  <h3>SEO 优化的是一个序数</h3>
  <p>传统搜索给你的产出是一个<strong>有序列表</strong>。你的页面在这个列表里有一个位置，位置决定点击率，点击率决定流量。这个结构有三个很好的性质：</p>
@@ -316,6 +325,7 @@ body>.research-collection{max-width:1180px;margin:42px auto -22px;border-radius:
  <span class="h2num">PART 03</span>
  <h2>LLM 到底怎么做的：六层流水线</h2>
  <p class="dek">「LLM 怎么决定引用谁」这个问题之所以难回答，是因为它不是一个决定，是六个决定串起来的。</p>
+<figure class="viz" aria-label="数据获取与回答生成｜两套不同的过程"><figcaption class="v-head">数据获取与回答生成｜两套不同的过程</figcaption><div class="v-grid "><div class="v-box v-a"><b>后台：持续更新</b><small>网页 → Crawler → Search Index</small></div><div class="v-box v-b"><b>前台：用户提问时</b><small>Query Fan-out → 检索 → 生成</small></div></div><div class="v-arrow" aria-hidden="true">↓</div><div class="v-ladder"><div class="v-step"><span class="v-index">1</span><div><b>查询理解与扇出</b><small>拆出可检索的子问题</small></div></div><div class="v-arrow" aria-hidden="true">↓</div><div class="v-step"><span class="v-index">2</span><div><b>检索</b><small>从索引获取候选文档</small></div></div><div class="v-arrow" aria-hidden="true">↓</div><div class="v-step"><span class="v-index">3</span><div><b>分块</b><small>形成独立文本片段</small></div></div><div class="v-arrow" aria-hidden="true">↓</div><div class="v-step"><span class="v-index">4</span><div><b>重排</b><small>按问题相关性等筛选</small></div></div><div class="v-arrow" aria-hidden="true">↓</div><div class="v-step"><span class="v-index">5</span><div><b>上下文装配</b><small>确定候选片段及排列</small></div></div><div class="v-arrow" aria-hidden="true">↓</div><div class="v-step"><span class="v-index">6</span><div><b>生成与引用</b><small>合成答案并关联来源</small></div></div></div><p class="v-note">概念性流水线，各平台内部实现并不完全相同。爬取与索引是查询前的基础设施。</p></figure>
 
  <p>先纠正一个最常见的误解。很多人想象的流程是：模型读了整个互联网，然后凭记忆回答。这个想象会导致完全错误的策略（比如「让模型记住我的品牌」）。</p>
  <p>实际上，带联网能力的回答几乎都是<strong>检索增强生成</strong>（RAG）：模型在回答这个问题的那一刻，去取了一批文档，把其中几段放进自己的上下文窗口，然后基于这些段落写出答案并标注来源。<em>模型的参数里没有你的网站，模型的上下文里才有。</em>这一点决定了 GEO 的全部着力点。</p>
@@ -329,7 +339,7 @@ body>.research-collection{max-width:1180px;margin:42px auto -22px;border-radius:
   <div class="pipe-row"><div class="pipe-n">6</div><div class="pipe-b"><b>生成与引用归因</b><span>写出答案，把句子映射回来源</span></div><div class="pipe-l">表述清晰度<br>与可复述性</div></div>
  </div>
 
- <h3>第 1 层：查询理解与扇出</h3>
+ <h3>第 1 层：查询理解与扇出</h3><figure class="viz" aria-label="Query Fan-out｜一个 Prompt 如何拆成四路检索"><figcaption class="v-head">Query Fan-out｜一个 Prompt 如何拆成四路检索</figcaption><div class="v-box v-center v-highlight"><b>用户问题：预算两万以内适合通勤的电动车怎么选？</b><small>原文案例</small></div><div class="v-arrow" aria-hidden="true">↓</div><div class="v-grid four"><div class="v-box "><b>价格约束</b><small>两万元内电动车价格</small></div><div class="v-box "><b>通勤场景</b><small>续航、充电与骑行距离</small></div><div class="v-box "><b>选择标准</b><small>安全、维保、路权</small></div><div class="v-box "><b>型号对比</b><small>具体品牌型号比较</small></div></div><div class="v-arrow" aria-hidden="true">↓</div><div class="v-box v-center"><b>多路结果合并</b><small>各子查询分别进入候选检索、筛选及生成</small></div><p class="v-note">模拟子查询，不是任何平台真实 Fan-out 日志。</p></figure>
  <p>用户问「预算两万以内适合通勤的电动车怎么选」，这句话不能直接拿去检索——它包含至少四个可独立检索的子问题：价格区间、通勤场景的需求、选购维度、具体型号比较。</p>
  <p>现代 AI 搜索会把它拆开。Google 把这个机制称为<strong>查询扇出</strong>（query fan-out）：围绕一个提问并行发起多个相关子搜索，再把结果合起来 <a href="#r6">[6]</a>。ChatGPT 的搜索同样包含查询改写环节，把用户问题重写成一个或多个检索查询 <a href="#r8">[8]</a>。</p>
  <p>这一层带来一个重要推论。<em>你的页面要竞争的不是用户打出的那句话，而是系统替他拆出来的那些句子。</em>第三方测量支持这个推论：Surfer 对一万个关键词的分析称，同时在主查询和扇出子查询下都有排名的页面，被 Google AI Overviews 引用的概率要高出 161% <a href="#r7">[7]</a>。</p>
@@ -352,7 +362,7 @@ body>.research-collection{max-width:1180px;margin:42px auto -22px;border-radius:
   <p>既然候选集来自既有索引，那么<strong>传统 SEO 不是 GEO 的竞争对手，是 GEO 的入场券</strong>。这一点在基准实验里得到了最强的支持：C-SEO Bench 发现「检索返回的初始排序，对文档在 LLM 眼中的重要性起着远为主导的作用」，并据此断言传统的检索排名方法「对会话式搜索引擎仍然是必要的」<a href="#r2">[2]</a>。<span class="ev ev-a">A 级</span></p>
  </div>
 
- <h3>第 3 层：分块——为什么单位从页面变成了段落</h3>
+ <h3>第 3 层：分块——为什么单位从页面变成了段落</h3><figure class="viz" aria-label="分块示意｜独立取出后仍然成立"><figcaption class="v-head">分块示意｜独立取出后仍然成立</figcaption><div class="v-grid "><div class="v-box"><b>原文页面</b><div class="v-chunk">背景说明</div><div class="v-chunk hit">关键结论：通勤选择应核对续航与充电条件</div><div class="v-chunk">详细论证</div></div><div class="v-box"><b>被取出的片段</b><div class="v-chunk hit">通勤选择应核对续航与充电条件</div><small>完整结论仍可理解；避免「如上所述」「第二种」等跨段指代。</small></div></div><p class="v-note">示意性文本，实际切分和引用粒度由各平台决定。</p></figure>
  <p>取回的文档不会整篇塞进模型。它会被切成若干<strong>块</strong>（chunk），每块独立做向量、独立参与后面的打分。这一层是「内容结构」这件事唯一真正的作用点。</p>
  <p>切法各家不同，也都不公开：块的大小、重叠量、切分策略是黑箱，而且你无法看到某次引用取走了哪一块。所以关于分块的几乎所有具体建议（「段落不要超过 120 字」之类）都属于 <span class="ev ev-c">C 级</span>的机制推断，没有一手证据。</p>
  <p>但有一个结构性事实是可靠的，而且它不依赖具体切法：</p>
@@ -396,6 +406,7 @@ body>.research-collection{max-width:1180px;margin:42px auto -22px;border-radius:
  <span class="h2num">PART 04</span>
  <h2>各家实现的差异</h2>
  <p class="dek">「AI 搜索」不是一个东西。同一篇内容在不同引擎里的命运可能完全相反，而原因往往不是算法，是索引来源。</p>
+<figure class="viz" aria-label="平台差异｜先看索引与候选集合"><figcaption class="v-head">平台差异｜先看索引与候选集合</figcaption><div class="v-matrix"><div class="v-matrix-row header"><div>引擎</div><div>基础设施／来源</div><div>排障入口</div></div><div class="v-matrix-row "><div>Google AIO / AI Mode</div><div>Google 搜索索引</div><div>GSC、子查询覆盖</div></div><div class="v-matrix-row "><div>ChatGPT Search</div><div>第三方搜索 + 自有抓取</div><div>Bing 收录、OAI-SearchBot</div></div><div class="v-matrix-row "><div>其他平台</div><div>自建或第三方索引</div><div>按平台独立测试</div></div></div><div style="margin-top:14px"><b>ChatGPT 引用与搜索结果重合度（原文第三方观测）</b><div class="v-chart"><div class="v-bar-row"><span>Bing</span><div class="v-track" aria-hidden="true"><div class="v-fill " style="width:87%"></div></div><span class="v-val">87%</span></div><div class="v-bar-row"><span>Google</span><div class="v-track" aria-hidden="true"><div class="v-fill alt" style="width:56.00000000000001%"></div></div><span class="v-val">56%</span></div></div></div><p class="v-note">原文参考 [6][8]。87% 与 56% 为第三方观测，不是固定平台权重，也不能证明候选集完全来自 Bing。</p></figure>
 
  <h3>Google：AI Overviews 与 AI Mode 是两种东西</h3>
  <p>容易混为一谈，但机制不同。<strong>AI Overviews</strong> 是结果页顶部的摘要，它按设计就建立在 Google 已经检索并排序好的结果之上——换句话说，它的候选集几乎就是传统搜索的候选集。<strong>AI Mode</strong> 在此之上加了查询扇出，会围绕子话题并行跑多次搜索再合并 <a href="#r6">[6]</a>。</p>
@@ -430,6 +441,7 @@ body>.research-collection{max-width:1180px;margin:42px auto -22px;border-radius:
  <span class="h2num">PART 05</span>
  <h2>SEO 看重的权重：清点一遍</h2>
  <p class="dek">把这一侧先摆清楚，才能看出 GEO 到底继承了什么、丢掉了什么。</p>
+<figure class="viz" aria-label="SEO 因子与 GEO 作用点｜定性映射"><figcaption class="v-head">SEO 因子与 GEO 作用点｜定性映射</figcaption><div class="v-matrix"><div class="v-matrix-row header"><div>因子</div><div>主要作用点</div><div>产品检查</div></div><div class="v-matrix-row "><div>相关性</div><div>检索、重排</div><div>意图与主题覆盖</div></div><div class="v-matrix-row "><div>链接与权威</div><div>检索阶段（间接）</div><div>排名与真实提及</div></div><div class="v-matrix-row "><div>技术可达性</div><div>抓取、索引门槛</div><div>HTTP / robots / HTML</div></div><div class="v-matrix-row "><div>用户体验</div><div>传统 SEO / 人类转化</div><div>不等同 GEO 直接因子</div></div><div class="v-matrix-row "><div>实体与结构</div><div>理解与消歧</div><div>名称一致性、schema</div></div></div><p class="v-note">原文表 2 的定性归纳，不是官方权重表。</p></figure>
 
  <p>传统搜索的排序因子没有官方权重表，但经过二十多年的公开指南、专利、泄露文档和大规模相关性研究，行业对<strong>有哪些大类、以及它们的大致量级</strong>是有共识的。把它们归成五组：</p>
 
@@ -457,6 +469,7 @@ body>.research-collection{max-width:1180px;margin:42px auto -22px;border-radius:
  <span class="h2num">PART 06</span>
  <h2>GEO 看重的是什么：按证据排</h2>
  <p class="dek">这一节是全文的核心。排序依据不是流行度，是证据强度——两者的顺序几乎完全相反。</p>
+<figure class="viz" aria-label="检索排名提升：六个领域的实验对比"><figcaption class="v-head">检索排名提升：六个领域的实验对比</figcaption><div class="v-chart"><div class="v-bar-row"><span>零售</span><div class="v-track" aria-hidden="true"><div class="v-fill " style="width:92.33333333333333%"></div></div><span class="v-val">2.77</span></div><div class="v-bar-row"><span>视频游戏</span><div class="v-track" aria-hidden="true"><div class="v-fill " style="width:63%"></div></div><span class="v-val">1.89</span></div><div class="v-bar-row"><span>书籍</span><div class="v-track" aria-hidden="true"><div class="v-fill " style="width:53.333333333333336%"></div></div><span class="v-val">1.6</span></div><div class="v-bar-row"><span>网页问答</span><div class="v-track" aria-hidden="true"><div class="v-fill " style="width:28.999999999999996%"></div></div><span class="v-val">0.87</span></div><div class="v-bar-row"><span>新闻</span><div class="v-track" aria-hidden="true"><div class="v-fill " style="width:23.333333333333332%"></div></div><span class="v-val">0.7</span></div><div class="v-bar-row"><span>辩论</span><div class="v-track" aria-hidden="true"><div class="v-fill " style="width:51.33333333333333%"></div></div><span class="v-val">1.54</span></div></div><div style="margin-top:18px"><b>零售领域：不同优化方法的位次改进</b><div class="v-chart"><div class="v-bar-row"><span>Best SEO</span><div class="v-track" aria-hidden="true"><div class="v-fill " style="width:92.33333333333333%"></div></div><span class="v-val">2.77</span></div><div class="v-bar-row"><span>LLM Guidance</span><div class="v-track" aria-hidden="true"><div class="v-fill alt" style="width:12%"></div></div><span class="v-val">0.36</span></div><div class="v-bar-row"><span>Content Improvement</span><div class="v-track" aria-hidden="true"><div class="v-fill gold" style="width:6%"></div></div><span class="v-val">0.18</span></div></div></div><p class="v-note">原文表 3，C-SEO Bench [2]，gpt-4o-mini；数值为平均位次改进（基线排名减优化后排名），不是百分比，也不是线上流量提升。</p></figure>
 
  <h3>A 级：有实验或一方声明支持的三条</h3>
 
@@ -487,7 +500,7 @@ body>.research-collection{max-width:1180px;margin:42px auto -22px;border-radius:
  <h4><span class="ev ev-a">A 级</span>三、可抓取性（门槛条件）</h4>
  <p>这条不需要实验：如果 <code>GPTBot</code>／<code>OAI-SearchBot</code>／<code>ClaudeBot</code>／<code>PerplexityBot</code> 取不到你的页面，你就不在候选集里。它是一个布尔门，不是一个权重。放在 A 级是因为<em>它的因果链短到不需要证据</em>。</p>
 
- <h3>B 级：多来源一致、机制说得通，但没有对照实验</h3>
+ <figure class="viz" aria-label="证据组合｜优化项目如何分配精力"><figcaption class="v-head">证据组合｜优化项目如何分配精力</figcaption><div class="v-grid "><div class="v-box v-a"><b>优先验证与投入</b><small>可抓取性、检索排名、查询相关性</small></div><div class="v-box v-b"><b>纳入内容规范</b><small>子话题覆盖、段落自足、实体一致、时间标记</small></div><div class="v-box v-c"><b>基础设施与低成本测试</b><small>schema、具体分块参数</small></div><div class="v-box v-x"><b>避免当作增长保证</b><small>llms.txt、机械加数字或引语、关键词堆砌</small></div></div><p class="v-note">依据原文第 6 节的证据分级归纳；不是固定预算比例或普遍效果承诺。</p></figure><h3>B 级：多来源一致、机制说得通，但没有对照实验</h3>
 
  <h4><span class="ev ev-b">B 级</span>四、子话题覆盖面</h4>
  <p>扇出机制是 Google 自己描述的 <a href="#r6">[6]</a>，所以机制层面是实的；但「覆盖更多子查询能提高引用率」这一步只有第三方数据（那个 161% <a href="#r7">[7]</a>）。方向可信，幅度不可信。</p>
@@ -568,6 +581,7 @@ body>.research-collection{max-width:1180px;margin:42px auto -22px;border-radius:
  <span class="h2num">PART 07</span>
  <h2>三篇基准论文的对读</h2>
  <p class="dek">同一个领域，两年之内，两篇论文给出了几乎相反的结论。差别不在数据，在指标的选择——这件事本身比两篇论文的任何一条结论都更有用。</p>
+<figure class="viz" aria-label="论文对读｜不要把不同指标放在同一尺度"><figcaption class="v-head">论文对读｜不要把不同指标放在同一尺度</figcaption><div class="v-grid "><div class="v-box v-b"><b>2024 · GEO</b><small>最多 40% 可见性提升：位置调整词数、主观印象；是特定设置上界</small></div><div class="v-box v-a"><b>2025 · C-SEO Bench</b><small>1,921 条查询、16,360 份文档；测量引用位次改进</small></div><div class="v-box v-c"><b>2026 · 后续研究</b><small>关注相关性、位置偏置和真实环境迁移</small></div><div class="v-box v-a"><b>阅读原则</b><small>先问衡量对象，再判断实际商业价值</small></div></div><div style="margin-top:18px"><b>LLM Guidance 零售任务：个体排名变化</b><div class="v-stack" aria-label="变好26.2%，不变61.0%，变差12.8%"><span style="width:26.2%">26.2%</span><span style="width:61%">61.0%</span><span style="width:12.8%">12.8%</span></div><div class="v-legend"><span style="--dot:#327e6c">变好</span><span style="--dot:#728385">不变</span><span style="--dot:#b96d55">变差</span></div></div><p class="v-note">原文参考 [1][2][3]；40% 与位次变化不能直接换算。比例为论文特定实验分布；原文保留了统计显著性及案例计数方面的核对疑问。</p></figure>
 
  <h3>2024：Princeton 的 GEO，乐观的那一篇</h3>
  <p>「GEO」这个词来自 Aggarwal 等人 2024 年发表在 KDD 的论文 <a href="#r1">[1]</a>。它做了两件事：建了一个基准（GEO-bench，一万条跨领域查询），并提出了可见性指标。</p>
@@ -607,7 +621,7 @@ body>.research-collection{max-width:1180px;margin:42px auto -22px;border-radius:
   <p>「有效的 GEO 方法」在最乐观的那一格里的真实形状是：<em>四次里有一次变好，八次里有一次变差，其余不动。</em>一个只做了几次 A/B 的案例研究，完全有可能抽到那 26.2%，然后把它写成方法论卖掉。<strong>这就是为什么 GEO 领域的案例研究基本不可信——不是因为造假，是因为样本量太小而效应太噪。</strong></p>
  </div>
 
- <h3>为什么两篇结论相反：指标选择</h3>
+ <figure class="viz" aria-label="负面结果｜统计数字改写的实验表现"><figcaption class="v-head">负面结果｜统计数字改写的实验表现</figcaption><div class="v-chart"><div class="v-bar-row"><span>显著降低排名</span><div class="v-track" aria-hidden="true"><div class="v-fill warn" style="width:79.16666666666666%"></div></div><span class="v-val">19</span></div><div class="v-bar-row"><span>其余设置</span><div class="v-track" aria-hidden="true"><div class="v-fill alt" style="width:20.833333333333336%"></div></div><span class="v-val">5</span></div></div><div class="v-note">19 / 24 个评估设置显著为负（其余不等于显著为正）。</div><p class="v-note">原文 C-SEO Bench [2]；仅针对测试中的 Statistics 改写，不代表真实、有价值的统计信息应该删除。</p></figure><h3>为什么两篇结论相反：指标选择</h3>
  <p>C-SEO Bench 的作者自己给出了解释：他们把 Princeton 的乐观结果归因于<strong>用了词数而不是引用位次作为指标</strong>，并说两篇论文关于「LLM 偏好什么」的结果其实「并不互相矛盾」<a href="#r2">[2]</a>。</p>
  <p>这句话值得咀嚼。把统计数字塞进文档，确实会让 LLM 在复述时引用<em>更多字</em>（词数指标上涨）；但不会让你的文档在<em>候选排序</em>里前移（位次指标不动或后退）。两者都是真的，但只有后者对应商业结果——因为决定你有没有进那几个席位的是位次，不是进去之后被摘走多少字。</p>
  <div class="notice">
@@ -638,6 +652,7 @@ body>.research-collection{max-width:1180px;margin:42px auto -22px;border-radius:
  <span class="h2num">PART 08</span>
  <h2>怎么才能做好 GEO：五层操作</h2>
  <p class="dek">顺序本身就是方法。按管道层级从低到高做，因为低层不通的时候，高层的优化全部作废。</p>
+<figure class="viz" aria-label="GEO 排障决策树｜低层不通，先停在低层"><figcaption class="v-head">GEO 排障决策树｜低层不通，先停在低层</figcaption><div class="v-ladder"><div class="v-step"><span class="v-index">0</span><div><b>先排除低收益项目</b><small>避免把未证实的技巧当作核心预算</small></div></div><div class="v-arrow" aria-hidden="true">↓</div><div class="v-step"><span class="v-index">1</span><div><b>抓取检查</b><small>HTTP 200？关键文本在初始 HTML？robots / WAF？</small></div></div><div class="v-arrow" aria-hidden="true">↓</div><div class="v-step"><span class="v-index">2</span><div><b>检索检查</b><small>Bing / Google 是否收录？核心子查询有没有排名？</small></div></div><div class="v-arrow" aria-hidden="true">↓</div><div class="v-step"><span class="v-index">3</span><div><b>段落检查</b><small>取出关键段落后，是否还能独立回答？</small></div></div><div class="v-arrow" aria-hidden="true">↓</div><div class="v-step"><span class="v-index">4</span><div><b>归因检查</b><small>品牌描述一致吗？有没有可靠第三方来源？</small></div></div><div class="v-arrow" aria-hidden="true">↓</div><div class="v-step"><span class="v-index">5</span><div><b>复述检查</b><small>事实、口径、独有证据是否完整？</small></div></div></div><p class="v-note">顺序来自原文第 8 节的操作层级（含第 0 层），与第 3 节六层系统流水线是不同编号体系。</p></figure>
 
  <p>先说这份清单的组织原则，它和市面上的清单有一处关键不同。<strong>常见清单是按「做法类型」组织的</strong>（技术类、内容类、品牌类），于是你无法判断先做哪个；<strong>这份是按管道层级组织的</strong>，而管道是串联的——第 2 层不通，第 3 层的工作产出为零。</p>
  <p>所以这份清单可以当作一个排障流程，而不只是一张待办表。</p>
@@ -711,6 +726,7 @@ body>.research-collection{max-width:1180px;margin:42px auto -22px;border-radius:
  <span class="h2num">PART 09</span>
  <h2>测量：怎么知道有没有用</h2>
  <p class="dek">GEO 的输出是随机的。这一个性质决定了测量方法，也决定了为什么大多数 GEO 案例研究不可信。</p>
+<figure class="viz" aria-label="可执行的测量设计｜先冻结样本，再看差异"><figcaption class="v-head">可执行的测量设计｜先冻结样本，再看差异</figcaption><div class="v-grid "><div class="v-box v-a"><b>基线</b><small>冻结 Prompt 集、分引擎记录结果</small></div><div class="v-box v-b"><b>实验组 / 对照组</b><small>同类页面随机分组，改动与不改动</small></div></div><div class="v-arrow" aria-hidden="true">↓</div><div class="v-grid "><div class="v-box "><b>重复采样</b><small>同一时间窗、相同条件、每题多次</small></div><div class="v-box "><b>结果比较</b><small>分别比较两组的前后变化</small></div></div><div class="v-box" style="margin-top:12px"><b>采样规模计算器（示例）</b><div class="v-controls"><label>问题数 <input id="viz-q" type="number" min="1" max="10000" value="50"></label><label>引擎数 <input id="viz-e" type="number" min="1" max="20" value="4"></label><label>重复次数 <input id="viz-r" type="number" min="1" max="1000" value="5"></label></div><span class="v-num" id="viz-total" style="margin-top:12px">1,000</span><small>单轮总回答样本数（不是独立统计样本数）</small></div><p class="v-note">示例不包含账户、地区和时间等额外分层；重复次数并不保证统计显著性。</p></figure>
 
  <h3>先承认噪声的量级</h3>
  <p>同一个问题问两次，引用的来源可能不同。这不是 bug：温度采样、索引更新、扇出子查询的随机性都会造成差异。前面引过的那个拆解已经给出了量级——最乐观的那个方法在最有效的那个领域里，<strong>61% 不变、26% 变好、13% 变差</strong> <a href="#r2">[2]</a>。</p>
@@ -767,6 +783,7 @@ body>.research-collection{max-width:1180px;margin:42px auto -22px;border-radius:
  <span class="h2num">PART 10</span>
  <h2>流量数字该怎么读</h2>
  <p class="dek">「AI 搜索杀死了点击」这件事方向是真的，但公开的数字从「可忽略」到「93%」都有人报。差别全在方法。</p>
+<figure class="viz" aria-label="点击影响｜分开读三组不同口径的数据"><figcaption class="v-head">点击影响｜分开读三组不同口径的数据</figcaption><b>Pew：点击传统搜索结果或摘要链接的访问占比</b><div class="v-chart"><div class="v-bar-row"><span>无 AI 摘要：传统结果</span><div class="v-track" aria-hidden="true"><div class="v-fill alt" style="width:75%"></div></div><span class="v-val">15%</span></div><div class="v-bar-row"><span>有 AI 摘要：传统结果</span><div class="v-track" aria-hidden="true"><div class="v-fill " style="width:40%"></div></div><span class="v-val">8%</span></div><div class="v-bar-row"><span>摘要内部链接</span><div class="v-track" aria-hidden="true"><div class="v-fill gold" style="width:5%"></div></div><span class="v-val">1%</span></div></div><div style="margin-top:18px"><b>Seer：同期自然点击率降幅（绝对幅度）</b><div class="v-chart"><div class="v-bar-row"><span>有 AI Overview</span><div class="v-track" aria-hidden="true"><div class="v-fill warn" style="width:61%"></div></div><span class="v-val">61%</span></div><div class="v-bar-row"><span>无 AI Overview</span><div class="v-track" aria-hidden="true"><div class="v-fill alt" style="width:41%"></div></div><span class="v-val">41%</span></div></div></div><div style="margin-top:18px"><b>SparkToro：美国 Google 搜索零点击比例</b><div class="v-chart"><div class="v-bar-row"><span>2024</span><div class="v-track" aria-hidden="true"><div class="v-fill alt" style="width:60.45%"></div></div><span class="v-val">60.45%</span></div><div class="v-bar-row"><span>2026 年 1–4 月</span><div class="v-track" aria-hidden="true"><div class="v-fill " style="width:68.01%"></div></div><span class="v-val">68.01%</span></div></div></div><p class="v-note">原文参考 [11]。三个研究的样本、指标和时期不同，不可横向合并；Seer 两组相差 20 个百分点，不等于已识别的 AI 因果效应。</p></figure>
 
  <p>先把几个被引用最多的数字摊开，连同它们的来源性质：</p>
  <div class="table-wrap">
@@ -812,6 +829,7 @@ body>.research-collection{max-width:1180px;margin:42px auto -22px;border-radius:
  <span class="h2num">PART 11</span>
  <h2>中文环境的特殊性</h2>
  <p class="dek">前面所有实验都在英文语料上做的。中文环境里，决定性的变量不是算法，是平台边界。</p>
+<figure class="viz" aria-label="中文 GEO｜生态选址优先于内容优化"><figcaption class="v-head">中文 GEO｜生态选址优先于内容优化</figcaption><div class="v-matrix"><div class="v-matrix-row header"><div>目标引擎</div><div>原文提到的潜在生态</div><div>验证方式</div></div><div class="v-matrix-row "><div>腾讯元宝</div><div>微信、腾讯内容生态</div><div>采样真实引用域名</div></div><div class="v-matrix-row "><div>豆包</div><div>抖音、今日头条</div><div>来源未公开，实测</div></div><div class="v-matrix-row "><div>文心</div><div>百度、百家号</div><div>采样真实引用域名</div></div><div class="v-matrix-row "><div>DeepSeek / Kimi</div><div>开放网络、门户等</div><div>采样真实引用域名</div></div></div><div class="v-arrow" aria-hidden="true">↓</div><div class="v-grid "><div class="v-box "><b>先选目标引擎</b><small>明确业务客群使用哪个平台</small></div><div class="v-box "><b>再选发布渠道</b><small>根据实测引用来源布局</small></div></div><p class="v-note">C 级：参考原文 [10] 的第三方观察，仅作为待验证的渠道假设；不是官方信源清单，也非排他性映射。</p></figure>
 
  <p>先说一个必须交代的前提：<strong>这一节的证据等级整体低于前面各节。</strong>中文平台几乎没有一方的技术披露，关于「谁引用谁」的分析大多来自国内评测和 GEO 营销类文章，彼此的数据还互相矛盾。所以这一节给结构性判断，不给具体数字。</p>
 
@@ -849,6 +867,7 @@ body>.research-collection{max-width:1180px;margin:42px auto -22px;border-radius:
  <span class="h2num">PART 12</span>
  <h2>三年期的判断与风险</h2>
  <p class="dek">把前面的证据推到未来，有三条我认为比较稳的判断，和三条真正的不确定。</p>
+<figure class="viz" aria-label="三年期情景地图｜判断与不确定性"><figcaption class="v-head">三年期情景地图｜判断与不确定性</figcaption><div class="v-grid "><div class="v-box v-a"><b>相对稳健的判断</b><small>检索层仍重要；技巧边际收益可能下降；测量需要成熟</small></div><div class="v-box v-c"><b>关键不确定性</b><small>可见性接口是否开放；授权是否替代抓取；Agent 是否转向调用 API</small></div></div><div class="v-arrow" aria-hidden="true">↓</div><div class="v-grid "><div class="v-box "><b>当前资源配置</b><small>技术卫生、传统 SEO、内容质量、对照实验</small></div><div class="v-box "><b>长期可选项</b><small>积累监测数据、接口能力、真实用户需求</small></div></div><p class="v-note">定性趋势推演，不是概率预测或确定的时间表。</p></figure>
 
  <h3>三条比较稳的判断</h3>
 
@@ -881,6 +900,7 @@ body>.research-collection{max-width:1180px;margin:42px auto -22px;border-radius:
  <span class="h2num">PART 13</span>
  <h2>核查清单与术语表</h2>
  <p class="dek">这一节是给执行用的。清单可以直接当工单，术语表用来识别对方在说哪一层。</p>
+<figure class="viz" aria-label="交互式核查工单｜逐项检查并记录进度"><figcaption class="v-head">交互式核查工单｜逐项检查并记录进度</figcaption><div class="v-controls"><b id="viz-check-status" aria-live="polite">0 / 10 已完成</b><button id="viz-reset" type="button">重置</button></div><div class="v-progress" aria-hidden="true"><span id="viz-progress"></span></div><div class="v-checks"><label><input type="checkbox" data-viz-check="0"><span>01 · 实际请求首页和典型内容页</span></label><label><input type="checkbox" data-viz-check="1"><span>02 · 检查 robots.txt</span></label><label><input type="checkbox" data-viz-check="2"><span>03 · 检查 CDN / WAF</span></label><label><input type="checkbox" data-viz-check="3"><span>04 · 检查初始 HTML 关键内容</span></label><label><input type="checkbox" data-viz-check="4"><span>05 · 确认 Bing 收录与基线排名</span></label><label><input type="checkbox" data-viz-check="5"><span>06 · 建立爬虫日志分组</span></label><label><input type="checkbox" data-viz-check="6"><span>07 · 每个核心主题设计十条子问题</span></label><label><input type="checkbox" data-viz-check="7"><span>08 · 冻结 Prompt 集并采样基线</span></label><label><input type="checkbox" data-viz-check="8"><span>09 · 划分实验组和对照组</span></label><label><input type="checkbox" data-viz-check="9"><span>10 · 清除未证实或负面证据的优化项目</span></label></div><p class="v-note">此工单只辅助执行，不代表检测已经真实运行。勾选状态存储在当前浏览器（若允许本地存储）。</p></figure>
 
  <h3>一次性排障清单（按顺序做，任一项不通就先停在那里）</h3>
  <div class="check">
@@ -990,5 +1010,5 @@ body>.research-collection{max-width:1180px;margin:42px auto -22px;border-radius:
 </div>
 <footer><span>单文件静态 HTML · 正文可离线阅读 · 支持浏览器打印</span><span>整理于 2026-12-09</span></footer>
 </article>
-</body>
+<script id="viz-interaction">(function(){var q=document.getElementById('viz-q'),e=document.getElementById('viz-e'),r=document.getElementById('viz-r'),out=document.getElementById('viz-total');function calc(){var vals=[q,e,r].map(function(x){return Math.max(1,Math.min(Number(x.max),Math.floor(Number(x.value)||1)))});out.textContent=(vals[0]*vals[1]*vals[2]).toLocaleString('zh-CN')}[q,e,r].forEach(function(x){x.addEventListener('input',calc)});calc();var list=Array.from(document.querySelectorAll('[data-viz-check]'));var key='research-notes-seo-geo-checklist-v1';try{var saved=JSON.parse(localStorage.getItem(key)||'[]');list.forEach(function(x,i){x.checked=!!saved[i]})}catch(err){}function update(){var n=list.filter(function(x){return x.checked}).length;document.getElementById('viz-check-status').textContent=n+' / '+list.length+' 已完成';document.getElementById('viz-progress').style.width=(100*n/list.length)+'%';try{localStorage.setItem(key,JSON.stringify(list.map(function(x){return x.checked})))}catch(err){}}list.forEach(function(x){x.addEventListener('change',update)});document.getElementById('viz-reset').addEventListener('click',function(){list.forEach(function(x){x.checked=false});update()});update()})();</script></body>
 </html>
