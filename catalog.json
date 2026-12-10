@@ -81,6 +81,24 @@
       ],
       "date": "2026-12-09",
       "reading": "约 50 分钟"
+    },
+    {
+      "slug": "ai-search-crawler-geo",
+      "path": "ai-search-crawler-geo.html",
+      "title": "AI 搜索的爬虫、索引与查询扇出",
+      "subtitle": "从数据获取机制到 GEO 监测与诊断",
+      "description": "区分网页抓取、搜索索引、Query Fan-out、证据筛选和答案生成，拆解 GEO 的五个可监测层级与商业化闭环。",
+      "category": "business",
+      "type": "机制拆解",
+      "tags": [
+        "GEO",
+        "SEO",
+        "AI 搜索",
+        "Crawler",
+        "Query Fan-out"
+      ],
+      "date": "2026-12-10",
+      "reading": "约 5 分钟"
     }
   ]
 }
