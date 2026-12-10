@@ -99,6 +99,25 @@
       ],
       "date": "2026-12-10",
       "reading": "约 5 分钟"
+    },
+    {
+      "slug": "agent-web-app-evolution",
+      "path": "agent-web-app-evolution.html",
+      "title": "AI Agent 时代：Web 与 App 的分工重构",
+      "subtitle": "从移动互联网到 Agent 互联网的架构与商业机会推演",
+      "description": "推演 AI 如何改变任务执行、手机入口、Web 与 API 的分工，以及流量资产和创业机会的变化。",
+      "category": "ai-tech",
+      "type": "趋势推演",
+      "tags": [
+        "AI Agent",
+        "Web",
+        "App",
+        "API",
+        "MCP",
+        "创业"
+      ],
+      "date": "2026-12-10",
+      "reading": "约 5 分钟"
     }
   ]
 }
